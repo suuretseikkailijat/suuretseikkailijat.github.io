@@ -81,27 +81,11 @@ img { max-width: 100%; height: auto; }
 
 main { padding: 2rem 0 4rem; }
 
-.home {
-  display: grid;
-  gap: 1.4rem;
-  align-items: center;
-  margin-bottom: 2.8rem;
-}
-@media (min-width: 860px) {
-  .home { grid-template-columns: 1.25fr 0.9fr; gap: 2rem; }
-}
-.home img { display: block; width: 100%; }
-.home h1 {
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
-  font-weight: 650;
-  line-height: 1.15;
-  margin: 0 0 0.7rem;
-}
-.home p { margin: 0.45rem 0; max-width: 36rem; }
-
 h1, h2, h3 { font-weight: 650; line-height: 1.2; }
 .page-title { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 0.7rem; }
+.quote { max-width: 40rem; color: var(--muted); margin: 0 0 1.2rem; }
 .intro { max-width: 40rem; margin-top: 0; }
+main p { max-width: 40rem; }
 
 .years, .list { list-style: none; padding: 0; margin: 0; }
 .years li, .list li { border-top: 1px solid var(--line); }
