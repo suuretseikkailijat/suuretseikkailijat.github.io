@@ -11,4 +11,4 @@ categorySlugs:
 ---
 
 <p>Viime vuoden tapahtuman nettisivuilta löytyy lisätietoja millainen tapahtuma on tulossa<br/>
-<a href="http://oulurogaa.blogspot.com/p/yorogaining-oulu-29-309.html">http://oulurogaa.blogspot.com/p/yorogaining-oulu-29-309.html</a></p>
+<a href="/sivut/yorogaining-oulu-29-309/">Yörogaining 2017</a></p>

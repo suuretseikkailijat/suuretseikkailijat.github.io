@@ -69,7 +69,7 @@ Lähtö<br/>
 Lähtö tapahtuu molempien sarjojen osalta klo 22.00 siihen osoitetusta paikasta (kts. kartta).<br/>
 Säännöt<br/>
 Järjestäjä on tehnyt tapahtumaan liittyen säännöt, jotta kenellekään ei jää epäselväksi mitä sääntöjä tulee noudattaa. Säännöt julkaistaan näillä sivuilla viimeistään keskiviikkona 27.9.2017.<br/>
-Kisataan Fair Play-hengessä <img alt="" src="https://static-arn2-1.xx.fbcdn.net/images/emoji.php/v9/fb0/1.5/16/1f609.png"/>😉
+Kisataan Fair Play-hengessä 😉
 
 Maali<br/>
 Maalileimaus tapahtuu hieman eri paikassa kuin lähtö (kts. kartta). Tutustu maalirasteihin jo ennen lähtöä.
@@ -103,11 +103,6 @@ Osallistujalista on julkaistu tapahtuman facebook-sivuilla ja sitä päivitetä�
 
 Tervetululoa Oulun yölliseen yöhön! Maltamme tuskin odottaa, että tapahtuma alkaa..
 
-Suuret Seikkailijat Ry <img alt="" src="https://static-arn2-1.xx.fbcdn.net/images/emoji.php/v9/fd8/1.5/16/1f60a.png"/>😊
+Suuret Seikkailijat Ry 😊
 
-<a href="https://www.facebook.com/oulurogaajarollaa/photos/gm.1717134611928990/1712628039044536/?type=3"></a>
-
-<a href="https://www.facebook.com/oulurogaajarollaa/photos/gm.1717134611928990/1712628039044536/?type=3"><img alt="Henkilön Oulu Rogaa ja Rollaa kuva." src="https://scontent-arn2-1.xx.fbcdn.net/v/t31.0-8/s720x720/21688195_1712628039044536_3931198730496777292_o.png?oh=fbc5b08d2e7feb45d92898c200fd747d&amp;oe=5A520B11"/></a>
-
-<a href="https://www.facebook.com/oulurogaajarollaa/photos/gm.1717134611928990/1712628039044536/?type=3"><br/>
-</a>
+<a href="https://www.facebook.com/oulurogaajarollaa/photos/gm.1717134611928990/1712628039044536/?type=3">Kuva Facebookissa</a>

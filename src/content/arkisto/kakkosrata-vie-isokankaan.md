@@ -11,6 +11,6 @@ categorySlugs:
 ---
 
 <p>Kakkosrata on ollut jo hetken auki ja samoin Rokuan viime vuoden rata on avattu uudelleen.<br/>
-<a href="http://oulurogaa.blogspot.fi/p/kartta-ja-rastimaaritteet.html">Kartat ja määritteet </a></p>
+<a href="/sivut/kartta-ja-rastimaarittee/">Kartat ja määritteet </a></p>
 <p>Yörogainingiin on tullut mukavasti ilmottautuneita, mutta lisää mahtuu, koska osallitujakattoa ei ole.<br/>
 Rogassa pärjää ihan tavallisellakin pyörällä ja kävelemällä tossuja kastelematta, mutta nopeimmat reitit vaativat kunnon välineet.</p>

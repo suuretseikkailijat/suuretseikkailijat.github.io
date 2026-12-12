@@ -10,6 +10,8 @@ categorySlugs:
   - "pimia-2022"
 ---
 
+<p><img src="/media/2022/08/Pimia-2022-FB-Event-.jpg" alt=""></p>
+
 <p>
 
 <p><strong>Mistä on kyse?</strong></p>
@@ -87,7 +89,7 @@ categorySlugs:
 <p><strong>Rastit ja leimaus</strong></p>
 <p>Rastilla kaikkien joukkueen jäsenten tulee käydä alle 10 metrin päässä rastipisteestä.<br/>Rastit on nimetty seuraavasti: 3A, 3B, 3C … 5A, 5B, 5C … 7A, 7B, 7C … 9A, 9B, 9C …<br/>Rastin numero kertoo siitä saatavan pistemäärän, kirjain on vain eri rastien erottamista toisistaan.<br/>Rastien numerointi on satunnaista, eli numero ei kerro mitään rastipisteen haastavuudesta.<br/>Rasteilla on rastikortti, jossa on näkyvissä rastin tunnuskoodi ja siinä on sekä QR-koodi että NFC-tägi.</p>
 <p>Mikäli joukkueella on käytössä nykyaikainen kännykkä, joukkue voi käyttää gps-leimausta. Jos gps-leimaus ei jostain syystä toimi, voit syöttää tunnuskoodin. <strong>Hox! gps-leimaus ei välttämättä toimi applen tuotteilla.</strong><br/>Leimaamiseen voi käyttää myös QR-koodia tai NFC-tägia. Siinä tapauksessa joukkue leimatessa rastin kännykällään, kännykkään aukeaa nettilinkki. Käydessään linkin osoittamalla sivulla, joukkueen rastilla käynti rekisteröityy tulospalveluohjelmistoon.<br/>Joukkue saa aina palautteen onnistuneesta leimauksesta.</p>
-<p>Tarkempaa tietoa leimaamisesta <a href="http://oulurogaa.blogspot.com/p/tapahtuman-ohjeet.html">http://oulurogaa.blogspot.com/p/tapahtuman-ohjeet.html</a></p>
+<p>Tarkempaa tietoa leimaamisesta <a href="/sivut/tapahtuman-ohjee/">tapahtuman ohjeet</a></p>
 <p><strong>Mikäli tekniikka jostain syystä ei toimi. </strong><br/><strong> – Kirjaa joukkue muistiin rastikortissa olevan nelinumeroisen koodin ja kellonajan, jolloin he kävivät rastilla. </strong><br/><strong>– Hyvä käytännön vinkki on myös ottaa toimimattomasta rastista kuva, kuvasta löytyy sitten kaikki tarpeellinen informaatio ja kameran kellosta saadaan selville leimausaikakin.</strong></p>
 <p><strong>Rastimääritteet</strong><br/>Rastikortit on sijoitettu uteliailta katseilta piiloon, mutta rastimäärite on äärimmäisen tarkka esim.</p>
 <p>3G<br/>Silta<br/>Sillan luoteiskulma, sillan alla tukirakenteessa.<br/>Rastikorttiin on lisätty pari pientä heijastinta, jotta se löytyy vielä helpommin.</p>

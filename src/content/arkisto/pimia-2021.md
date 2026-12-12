@@ -10,6 +10,8 @@ categorySlugs:
   - "pimia-2021"
 ---
 
+<p><img src="/media/2021/05/PIMIA-2021-FB-Event.png" alt=""></p>
+
 <p>
 
 <p>Oulu on koluttu läpi ja nyt Pimiä on vuorostaan Rovaniemellä. Pimiä on periaatteessa joukkue Rogaining kisa, mutta mukana on myös annos seikkailua ja aina pilke silmäkulmassa. Emme ota tätä liian vakavasti. Kisa kestää 8 tai 4 -tuntia, ja sitä edeltää kahden tunnin suunnitteluaika, jonka aikana joukkueet voivat suunnitella mitkä rastit käyvät hakemassa.</p>

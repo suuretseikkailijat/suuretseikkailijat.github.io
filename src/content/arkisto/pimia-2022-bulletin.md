@@ -97,4 +97,4 @@ categorySlugs:
 <img alt="" src="/media/2022/09/PIMIA-2022-OulunBaari.png"/>
 
 </p>
-<p><img src="/media/2022/09/PIMIA-2022-OulunBaari-480x295.png" alt=""></p>
+<p><img src="/media/2022/09/PIMIA-2022-OulunBaari.png" alt=""></p>

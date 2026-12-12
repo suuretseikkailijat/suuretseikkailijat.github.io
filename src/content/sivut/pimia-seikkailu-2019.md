@@ -32,9 +32,9 @@ wpId: "319"
 <h2>Kysymys / vastaus osio:</h2>
 <p>K: Miksi 4h sarjan maksu on sama kuin 8h?<br/>V: Meidän kannalta kulut on samat, mikä tarkoittaa sitä, että aamupalaa, makkaraa ja saunat on kaikille, samoin arvontapalkinnot ja kartat yms materiaali</p>
 <p>K: Voiko alle 18v osallistua?<br/>V: Kyllä mutta joukkueessa pitää olla mukana vähintään yksi yli 18 vuotias</p>
-<p>K: Millaisia tehtävärastit ovat?<br/>V: Ne selviää aikanaan, mutta kaikki liittyvät pimeään ja valoon <img alt="" src="https://static.xx.fbcdn.net/images/emoji.php/v9/t4c/1/16/1f642.png"/>🙂.</p>
-<p>K: Paljonko porukkaa mahtuu mukaan?<br/>V: Tampereen kisassa on ollut satoja osallistujia, meillä taitaa tulla ahdasta jos tulee 150. Mutta jos tulee niin sitten vaihdetaan lähtöpaikkaa, koska maastoon mahtuu <img alt="" src="https://static.xx.fbcdn.net/images/emoji.php/v9/t4c/1/16/1f642.png"/>🙂.</p>
-<p>K: Milloin on viimeinen ilmoittautumispäivä?<br/>V: Tiimeille tehdään numerolaput jotka tilataan viikkoa ennen kisaa. Silloin menee umpeen normaalimaksu. Sen jälkeenkin pääsee mukaan jälki-ilmoittautuneena lisämaksusta ja ei saa nimikoitua numeroa <img alt="" src="https://static.xx.fbcdn.net/images/emoji.php/v9/t4c/1/16/1f642.png"/>🙂</p>
+<p>K: Millaisia tehtävärastit ovat?<br/>V: Ne selviää aikanaan, mutta kaikki liittyvät pimeään ja valoon🙂.</p>
+<p>K: Paljonko porukkaa mahtuu mukaan?<br/>V: Tampereen kisassa on ollut satoja osallistujia, meillä taitaa tulla ahdasta jos tulee 150. Mutta jos tulee niin sitten vaihdetaan lähtöpaikkaa, koska maastoon mahtuu🙂.</p>
+<p>K: Milloin on viimeinen ilmoittautumispäivä?<br/>V: Tiimeille tehdään numerolaput jotka tilataan viikkoa ennen kisaa. Silloin menee umpeen normaalimaksu. Sen jälkeenkin pääsee mukaan jälki-ilmoittautuneena lisämaksusta ja ei saa nimikoitua numeroa🙂</p>
 
 <p>Bullettin 1 tulee elo- syyskuun vaihteessa ja siinä tarkempaa tietoa vähän kaikesta.</p>
 
@@ -59,7 +59,7 @@ wpId: "319"
 <h2>
 <a href="/arkisto/viime-vuoden-tapahtuma/">Viime vuoden tapahtuma</a>
 </h2>
-<p>by <a href="https://suuretseikkailijat.com/author/harri/">häpä</a> | Aug 6, 2018 | <a href="https://suuretseikkailijat.com/category/yleinen/pimia-rogaining-2018/">Pimiä Rogaining 2018</a></p><p>Viime vuoden tapahtuman nettisivuilta löytyy lisätietoja millainen tapahtuma on tulossa http://oulurogaa.blogspot.com/p/yorogaining-oulu-29-309.html</p>
+<p>by <a href="https://suuretseikkailijat.com/author/harri/">häpä</a> | Aug 6, 2018 | <a href="https://suuretseikkailijat.com/category/yleinen/pimia-rogaining-2018/">Pimiä Rogaining 2018</a></p><p>Viime vuoden tapahtuman nettisivuilta löytyy lisätietoja millainen tapahtuma on tulossa /sivut/yorogaining-oulu-29-309/</p>
 <a href="/arkisto/viime-vuoden-tapahtuma/">read more</a>
 
 <h2>
@@ -86,17 +86,17 @@ wpId: "319"
 
 </p>
 <p><img src="/media/2019/08/pimia2019_03.jpg" alt=""></p>
-<p><img src="/media/2019/08/pimia2019_01-e1565205639917-212x300.jpg" alt=""></p>
-<p><img src="/media/2019/08/CAIRA-varillinen-logo-300x212.png" alt=""></p>
-<p><img src="/media/2019/08/CAIRA-varillinen-logo-1024x724.png" alt=""></p>
-<p><img src="/media/2019/08/CAIRA-varillinen-logo-768x543.png" alt=""></p>
-<p><img src="/media/2019/08/CAIRA-varillinen-logo-1536x1086.png" alt=""></p>
-<p><img src="/media/2019/08/CAIRA-varillinen-logo-2048x1448.png" alt=""></p>
-<p><img src="/media/2019/08/CAIRA-varillinen-logo-1568x1109.png" alt=""></p>
-<p><img src="/media/2019/02/canyon_logo-300x167.jpg" alt=""></p>
-<p><img src="/media/2019/02/canyon_logo-1024x569.jpg" alt=""></p>
-<p><img src="/media/2019/02/canyon_logo-768x427.jpg" alt=""></p>
-<p><img src="/media/2019/04/Partioaitta_logo-300x38.png" alt=""></p>
-<p><img src="/media/2019/04/Partioaitta_logo-1024x129.png" alt=""></p>
-<p><img src="/media/2019/04/Partioaitta_logo-768x97.png" alt=""></p>
-<p><img src="/media/2019/04/dynamologo-300x112.png" alt=""></p>
+<p><img src="/media/2019/08/pimia2019_01-e1565205639917.jpg" alt=""></p>
+<p><img src="/media/2019/08/CAIRA-varillinen-logo.png" alt=""></p>
+<p><img src="/media/2019/08/CAIRA-varillinen-logo.png" alt=""></p>
+<p><img src="/media/2019/08/CAIRA-varillinen-logo.png" alt=""></p>
+<p><img src="/media/2019/08/CAIRA-varillinen-logo.png" alt=""></p>
+<p><img src="/media/2019/08/CAIRA-varillinen-logo.png" alt=""></p>
+<p><img src="/media/2019/08/CAIRA-varillinen-logo.png" alt=""></p>
+<p><img src="/media/2019/02/canyon_logo.jpg" alt=""></p>
+<p><img src="/media/2019/02/canyon_logo.jpg" alt=""></p>
+<p><img src="/media/2019/02/canyon_logo.jpg" alt=""></p>
+<p><img src="/media/2019/04/Partioaitta_logo.png" alt=""></p>
+<p><img src="/media/2019/04/Partioaitta_logo.png" alt=""></p>
+<p><img src="/media/2019/04/Partioaitta_logo.png" alt=""></p>
+<p><img src="/media/2019/04/dynamologo.png" alt=""></p>

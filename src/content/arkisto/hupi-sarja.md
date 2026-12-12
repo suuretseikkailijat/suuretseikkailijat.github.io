@@ -16,6 +16,6 @@ categorySlugs:
 <p>Rastilla ollessa leimaaminen tehdään samalla tavalla kuin muissa sarjoissa, mutta muissa sarjoissa GPS paikannuksen käyttö ei ole sallittua.</p>
 <p>Vaihtoehtoisesti on mahdollista käyttää muita karttaohjelmistoja, mutta rastimerkinnät puuttuvat näistä ohjelmista.</p>
 <p>Tarkoitus on tuoda turvallinen ympäristö lajiin tutustumiseksi ja omien suunnistus taitojen kasvattamiseksi.</p>
-<figure><img alt="" src="/media/2019/04/Screenshot_20190414-140809-579x1024.png"/><figcaption>Näkymä puhelimella.</figcaption></figure>
-<p><img src="/media/2019/04/Screenshot_20190414-140809-170x300.png" alt=""></p>
+<figure><img alt="" src="/media/2019/04/Screenshot_20190414-140809.png"/><figcaption>Näkymä puhelimella.</figcaption></figure>
+<p><img src="/media/2019/04/Screenshot_20190414-140809.png" alt=""></p>
 <p><img src="/media/2019/04/Screenshot_20190414-140809.png" alt=""></p>

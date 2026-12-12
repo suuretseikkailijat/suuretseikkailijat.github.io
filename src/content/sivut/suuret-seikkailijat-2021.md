@@ -40,8 +40,8 @@ Löydät meidät myös sosiaalisesta mediasta:
 <blockquote><a href="https://www.facebook.com/suuretseikkailijat">Suuret Seikkailijat</a></blockquote>
 
 </p>
-<p><img src="/media/2021/05/suuretseikkailijat2021-480x480.png" alt=""></p>
-<p><img src="/media/2021/05/PIMIA-2021-FB-480x402.png" alt=""></p>
-<p><img src="/media/2021/04/SM.rogaining.version2-1280x1239.png" alt=""></p>
-<p><img src="/media/2021/04/SM.rogaining.version2-980x948.png" alt=""></p>
-<p><img src="/media/2021/04/SM.rogaining.version2-480x465.png" alt=""></p>
+<p><img src="/media/2021/05/suuretseikkailijat2021.png" alt=""></p>
+<p><img src="/media/2021/05/PIMIA-2021-FB.png" alt=""></p>
+<p><img src="/media/2021/04/SM.rogaining.version2.png" alt=""></p>
+<p><img src="/media/2021/04/SM.rogaining.version2.png" alt=""></p>
+<p><img src="/media/2021/04/SM.rogaining.version2.png" alt=""></p>

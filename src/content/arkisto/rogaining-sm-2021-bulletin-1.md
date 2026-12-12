@@ -10,6 +10,8 @@ categorySlugs:
   - "rogaining-sm-2021"
 ---
 
+<p><img src="/media/2021/04/SM.rogaining.version2.png" alt=""></p>
+
 <p>
 
 <h1><strong>Bulletin 1</strong></h1>

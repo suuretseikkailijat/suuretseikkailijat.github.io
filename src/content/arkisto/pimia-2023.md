@@ -10,6 +10,8 @@ categorySlugs:
   - "pimia-2023"
 ---
 
+<p><img src="/media/2023/09/Pimia-2023.png" alt="Pimiä 2023 -juliste"></p>
+
 <p>
 
 <p><strong>Mistä on kyse?</strong></p>
@@ -88,7 +90,7 @@ categorySlugs:
 <p><strong>Rastit ja leimaus</strong></p>
 <p>Rastilla kaikkien joukkueen jäsenten tulee käydä alle 10 metrin päässä rastipisteestä.<br/>Rastit on nimetty seuraavasti: 3A, 3B, 3C … 5A, 5B, 5C … 7A, 7B, 7C … 9A, 9B, 9C …<br/>Rastin numero kertoo siitä saatavan pistemäärän, kirjain on vain eri rastien erottamista toisistaan.<br/>Rastien numerointi on satunnaista, eli numero ei kerro mitään rastipisteen haastavuudesta.<br/>Rasteilla on rastikortti, jossa on näkyvissä rastin tunnuskoodi ja siinä on sekä QR-koodi että NFC-tägi.</p>
 <p>Mikäli joukkueella on käytössä nykyaikainen kännykkä, joukkue voi käyttää gps-leimausta. Jos gps-leimaus ei jostain syystä toimi, voit syöttää tunnuskoodin. <strong>Hox! gps-leimaus ei välttämättä toimi applen tuotteilla.</strong><br/>Leimaamiseen voi käyttää myös QR-koodia tai NFC-tägia. Siinä tapauksessa joukkue leimatessa rastin kännykällään, kännykkään aukeaa nettilinkki. Käydessään linkin osoittamalla sivulla, joukkueen rastilla käynti rekisteröityy tulospalveluohjelmistoon.<br/>Joukkue saa aina palautteen onnistuneesta leimauksesta.</p>
-<p>Tarkempaa tietoa leimaamisesta <a href="http://oulurogaa.blogspot.com/p/tapahtuman-ohjeet.html">http://oulurogaa.blogspot.com/p/tapahtuman-ohjeet.html</a></p>
+<p>Tarkempaa tietoa leimaamisesta <a href="/sivut/tapahtuman-ohjee/">tapahtuman ohjeet</a></p>
 <p><strong>Mikäli tekniikka jostain syystä ei toimi.</strong></p>
 <ul>
 <li><strong>Kirjaa joukkue muistiin rastikortissa olevan nelinumeroisen koodin ja kellonajan, jolloin he kävivät rastilla. </strong></li>

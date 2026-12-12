@@ -67,7 +67,7 @@ Rasteilla on rastikortti, jossa on näkyvissä rastin tunnuskoodi ja siinä on s
 <p>Mikäli joukkueella on käytössä nykyaikainen kännykkä, joukkue voi käyttää gps-leimausta. Jos gps-leimaus ei jostain syystä toimi, voit syöttää tunnuskoodin. Leimaussäde on 15m eli rastilla pitää käydä. <b>Hox! gps-leimaus ei välttämättä toimi applen tuotteilla.</b><br/>
 Leimaamiseen voi käyttää myös QR-koodia tai NFC-tägia. Kun joukkue leimaa rastin kännykällään, kännykkään aukeaa nettilinkki. Käydessään linkin osoittamalla sivulla, joukkueen rastilla käynti rekisteröityy tulospalveluohjelmistoon.<br/>
 Joukkue saa palautteen onnistuneesta leimauksesta.</p>
-<p>Tarkempaa tietoa leimaamisesta <a href="http://oulurogaa.blogspot.com/p/tapahtuman-ohjeet.html">http://oulurogaa.blogspot.com/p/tapahtuman-ohjeet.html</a></p>
+<p>Tarkempaa tietoa leimaamisesta <a href="/sivut/tapahtuman-ohjee/">tapahtuman ohjeet</a></p>
 <p><b>Mikäli tekniikka jostain syystä ei toimi. </b><br/>
 <b> – Kirjaa joukkue muistiin rastikortissa olevan nelinumeroisen koodin ja kellonajan, jolloin he kävivät rastilla. </b><br/>
 <b>– Hyvä käytännön vinkki on myös ottaa toimimattomasta rastista kuva, kuvasta löytyy sitten kaikki tarpeellinen informaatio ja kameran kellosta saadaan selville leimausaikakin.</b><br/>

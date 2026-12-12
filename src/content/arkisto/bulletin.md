@@ -10,6 +10,8 @@ categorySlugs:
   - "canyon-rogaining-2019"
 ---
 
+<p><img src="/media/2019/05/IMG_20190514_183545.jpg" alt=""></p>
+
 <p><strong>Tapahtuman tarkoitus ja osallistuminen</strong></p>
 <p>Tapahtuman tarkoituksena on pitää hauskaa ja kerätä mahdollisimman paljon pisteitä tietyssä ajassa. Voit osallistua tapahtumaan yksin tai joukkueena.</p>
 <p><strong>Aikataulu</strong></p>

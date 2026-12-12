@@ -127,4 +127,4 @@ categorySlugs:
 <p>Valvoja: Juhani Isaksson</p>
 
 </p>
-<p><img src="/media/2021/06/yllas-outdoor-week-480x270.png" alt=""></p>
+<p><img src="/media/2021/06/yllas-outdoor-week.png" alt=""></p>

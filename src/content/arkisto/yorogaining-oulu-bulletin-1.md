@@ -98,7 +98,7 @@ Silta<br/>
 Sillan luoteiskulma, sillan alla tukirakenteessa.</p>
 <p>Rastikorttiin on lisätty pari pientä heijastinta, jotta se löytyy vielä helpommin.</p>
 
-<a href="https://2.bp.blogspot.com/-RJ6JPInzftU/WacVjwPKuGI/AAAAAAAAKSg/IgFBvpsLCyYhBIyg8uf4w4bZsPXj6pIDwCLcBGAs/s1600/rasti.jpg"><img alt="" src="/media/2017/08/rasti.jpg"/></a>
+<a href="/media/blogspot/rasti.jpg"><img alt="" src="/media/2017/08/rasti.jpg"/></a>
 
 <h2>
 <b>Maali</b></h2>

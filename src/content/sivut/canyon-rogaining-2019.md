@@ -77,12 +77,12 @@ wpId: "251"
 </h2>
 <p>by <a href="https://suuretseikkailijat.com/author/harri/">häpä</a> | Aug 30, 2017 | <a href="https://suuretseikkailijat.com/category/yleinen/pimia-rogaining-2017/">Pimiä Rogaining 2017</a></p><p>Kuukausi tapahtumaan ja tässä tarkempaa tietoa Tervetuloa Pohjoisen Skandinaavian ”pimeimpään” tapahtumaan, jossa pääset tutustumaan Oulun yöelämään – sillai erillailla. Kilpailukeskus Kilpailukeskus sijaitsee Oulun kaupungin alueella. Tarkempi kisakeskuksen sijainti...</p>
 <p><img src="/media/2019/04/pimia05.jpg" alt=""></p>
-<p><img src="/media/2019/04/screen-1-300x200.jpg" alt=""></p>
-<p><img src="/media/2019/04/screen-1-768x512.jpg" alt=""></p>
-<p><img src="/media/2019/02/canyon_logo-300x167.jpg" alt=""></p>
-<p><img src="/media/2019/02/canyon_logo-1024x569.jpg" alt=""></p>
-<p><img src="/media/2019/02/canyon_logo-768x427.jpg" alt=""></p>
-<p><img src="/media/2019/04/Partioaitta_logo-300x38.png" alt=""></p>
-<p><img src="/media/2019/04/Partioaitta_logo-1024x129.png" alt=""></p>
-<p><img src="/media/2019/04/Partioaitta_logo-768x97.png" alt=""></p>
-<p><img src="/media/2019/04/dynamologo-300x112.png" alt=""></p>
+<p><img src="/media/2019/04/screen-1.jpg" alt=""></p>
+<p><img src="/media/2019/04/screen-1.jpg" alt=""></p>
+<p><img src="/media/2019/02/canyon_logo.jpg" alt=""></p>
+<p><img src="/media/2019/02/canyon_logo.jpg" alt=""></p>
+<p><img src="/media/2019/02/canyon_logo.jpg" alt=""></p>
+<p><img src="/media/2019/04/Partioaitta_logo.png" alt=""></p>
+<p><img src="/media/2019/04/Partioaitta_logo.png" alt=""></p>
+<p><img src="/media/2019/04/Partioaitta_logo.png" alt=""></p>
+<p><img src="/media/2019/04/dynamologo.png" alt=""></p>

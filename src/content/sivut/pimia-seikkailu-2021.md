@@ -44,6 +44,6 @@ wpId: "614"
 <a href="/arkisto/pimia-2021/">Pimiä 2021</a>
 </h2>
 <p>by <a href="https://suuretseikkailijat.com/author/kari/">kari</a> | Aug 9, 2021 | <a href="/tapahtumat/#pimia-2021">Pimiä 2021</a></p><p>Oulu on koluttu läpi ja nyt Pimiä on vuorostaan Rovaniemellä. Pimiä on periaatteessa joukkue Rogaining kisa, mutta mukana on myös annos seikkailua ja aina pilke silmäkulmassa. Emme ota tätä liian vakavasti. Kisa kestää 8 tai 4 -tuntia, ja sitä edeltää kahden tunnin...</p>
-<p><img src="/media/2021/05/PIMIA-2021-FB-Event-1280x720.png" alt=""></p>
-<p><img src="/media/2021/05/PIMIA-2021-FB-Event-980x551.png" alt=""></p>
-<p><img src="/media/2021/05/PIMIA-2021-FB-Event-480x270.png" alt=""></p>
+<p><img src="/media/2021/05/PIMIA-2021-FB-Event.png" alt=""></p>
+<p><img src="/media/2021/05/PIMIA-2021-FB-Event.png" alt=""></p>
+<p><img src="/media/2021/05/PIMIA-2021-FB-Event.png" alt=""></p>

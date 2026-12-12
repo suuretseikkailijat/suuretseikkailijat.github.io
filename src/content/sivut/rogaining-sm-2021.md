@@ -55,7 +55,7 @@ wpId: "567"
 
 </p>
 <p><img src="/media/2021/04/SM.rogaining.version1b.png" alt=""></p>
-<p><img src="/media/2021/04/SM.rogaining.version1-1280x1811.png" alt=""></p>
-<p><img src="/media/2021/04/SM.rogaining.version1-980x1386.png" alt=""></p>
-<p><img src="/media/2021/04/SM.rogaining.version1-480x679.png" alt=""></p>
+<p><img src="/media/2021/04/SM.rogaining.version1.png" alt=""></p>
+<p><img src="/media/2021/04/SM.rogaining.version1.png" alt=""></p>
+<p><img src="/media/2021/04/SM.rogaining.version1.png" alt=""></p>
 <p><img src="/media/2020/12/roga3.jpg" alt=""></p>

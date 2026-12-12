@@ -97,6 +97,7 @@ main { padding: 2rem 0 4rem; }
   padding: 1.1rem 1.2rem 1.2rem;
 }
 .card h2 { margin: 0 0 0.4rem; font-size: 1.25rem; }
+.card img { width: 100%; border-radius: 0.45rem; margin: 0.2rem 0 0.8rem; }
 .card p { margin: 0.4rem 0; }
 .kicker {
   color: var(--ember);

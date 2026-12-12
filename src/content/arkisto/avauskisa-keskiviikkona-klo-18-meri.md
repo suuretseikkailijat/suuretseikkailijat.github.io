@@ -12,7 +12,7 @@ categorySlugs:
 
 <p>Kausi alkaa keskiviikkona klo 18 Meri-Toppilasta. Lähtöpaikka on Frisbeegolfradan parkkipaikalla eli <a href="http://www.retkikartta.fi/index.php?lang=fi&amp;layers=rajoitukset_70:taustakartta_100&amp;x=426334.08641226&amp;y=7213984.5843413&amp;zoom=6&amp;markers=426096.10647576;7214339.0226738;Meri-Toppila%20Rogaa%20ja%20Rollaa%20L%E4ht%F6">Täällä</a>. Kartat jaetaan n. klo 17.30 ja järjestäjät paikall n. klo 17.</p>
 
-<a href="https://2.bp.blogspot.com/-HJ8A_BUyB-c/WQ9IfDl9uuI/AAAAAAAAKP8/Z1VyWU5wpnckSqJYdUPgAScQNAc14ndugCLcB/s1600/Capture.JPG"><img alt="" src="/media/2017/05/Capture.jpg"/></a>
+<a href="/media/blogspot/Capture.JPG"><img alt="" src="/media/2017/05/Capture.jpg"/></a>
 
 Tarjolla on kaupunkimaista maastoa, joskin rastit on useimmiten “puskan” puolella. Kuivin jaloin pääsee, jos haluaa, mutta uusia hyviä reittivalintoja aukeaa lumen sulaessa. Muistakaahan, että junaradan saa ylittää vain virallisista paikoista ja pihoihin ei ole asiaa.
 

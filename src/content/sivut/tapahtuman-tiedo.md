@@ -7,7 +7,7 @@ kind: "page"
 wpId: "43"
 ---
 
-<a href="https://1.bp.blogspot.com/-H42973Vvy5o/VxkgrWKrNyI/AAAAAAAAJsE/29h6PTNPgoIzvO3XNcvwT3FIWNMSjuWWwCLcB/s1600/12715449_1021364444569044_2016885399815026153_n.jpg"><img alt="" src="/media/2016/04/12715449_1021364444569044_2016885399815026153_n.jpg"/></a>
+<a href="/media/blogspot/12715449_1021364444569044_2016885399815026153_n.jpg"><img alt="" src="/media/2016/04/12715449_1021364444569044_2016885399815026153_n.jpg"/></a>
 
 Hei, me rogataan kohta ja siihen ei selitykset auta. Järkkäämme tänä vuonna kolme rogaining-tapahtumaa. Mikä ihmeen rokaininki vai mikä se oli? Rogaining tarkoittaa siis pistesuunnistusta, jossa etsit pisteiltään eriarvoisia rasteja ympäristöstä tekemäsi reittisuunnitelman mukaan. Säännöt <a href="http://l.facebook.com/l.php?u=http%3A%2F%2Fwww.rogaining.fi%2Frules%2F&amp;h=kAQFFHuRV&amp;s=1">http://www.rogaining.fi/rules/</a>
 

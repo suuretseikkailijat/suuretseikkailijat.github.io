@@ -13,7 +13,7 @@ categorySlugs:
 <p>Uusi kausi uudet kujeet… tai sitten ei.<br/>
 Kausi aloitetaan Canyonin kanssa yhteistyössä järjestettävällä 3h  (1,5h juosten) kisalla lauantaina 26.5.</p>
 
-<a href="https://4.bp.blogspot.com/-ik787q2oPDA/WqQFIPx8gFI/AAAAAAAAKW0/V02x_SMw_DgU4zf4ofkMZjyHrDko2YWHACLcBGAs/s1600/canyonroga.jpg"><img alt="" src="/media/2018/03/canyonroga.jpg"/></a>
+<a href="/media/blogspot/canyonroga.jpg"><img alt="" src="/media/2018/03/canyonroga.jpg"/></a>
 <p>Päivän aikana on mahdollisuus kokeilla myös Canyonin maastopyöriä.  Rata on auki kisan jälkeen koko kesän vanhaan tapaan. Hinnat 15€/ennen 1.5. 25€ sen jälkeen ja tuttuun tapaan vähintään 5€/osallistuja menee hyvään tarkoitukseen.<br/>
 Kisamaksut ja ilmoittautuminen <a href="https://holvi.com/shop/suuretseikkailijat/">https://holvi.com/shop/suuretseikkailijat/ </a></p>
 <p>Alustava aikataulu:<br/>

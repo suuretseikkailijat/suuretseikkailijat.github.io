@@ -80,7 +80,7 @@ wpId: "156"
 </h2>
 <p>by <a href="https://suuretseikkailijat.com/author/kari/">kari</a> | Jun 15, 2021 | <a href="https://suuretseikkailijat.com/category/yleinen/rogaining-sm-2021/">Rogaining SM 2021</a></p><p>Rogaining SM 2021 Bulletin 1 ja 2 15.-16.7.2021 Ylläs Kilpailukeskus ja majoitus Tapahtumakeskuksena toimii Jounin kauppakeskus Äkäslompolon kylässä....</p>
 
-<a href="/arkisto/rogaining-sm-2021-bulletin-1/"><img alt="Rogaining SM 2021 Bulletin 1" src="/media/2021/04/SM.rogaining.version2-400x250.png"/></a>
+<a href="/arkisto/rogaining-sm-2021-bulletin-1/"><img alt="Rogaining SM 2021 Bulletin 1" src="/media/2021/04/SM.rogaining.version2.png"/></a>
 <h2>
 <a href="/arkisto/rogaining-sm-2021-bulletin-1/">Rogaining SM 2021 Bulletin 1</a>
 </h2>
