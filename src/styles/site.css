@@ -1,14 +1,14 @@
 :root {
-  --ink: #c9d1cc;
-  --muted: #858f88;
+  --ink: #e6e2d8;
+  --muted: #959992;
   --bg: #181d18;
   --bar: #0d100d;
   --line: #282e28;
   --lamp: #e5a352;
   --lamp-2: #f4c686;
-  --moon: #eef3f6;
-  --moss: #858f88;
-  --mark: #7fa6be;
+  --moon: #a8cfc0;
+  --moss: #959992;
+  --mark: #8ba7b8;
   --mark-2: #c8dfed;
   --max: 76rem;
   color-scheme: dark;
