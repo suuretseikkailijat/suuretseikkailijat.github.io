@@ -10,6 +10,7 @@ const groups = groupPosts((await getCollection('arkisto')).sort(byDateDesc));
   <h1 class="page-title">Arkisto</h1>
   <p class="intro">Kirjoitukset on koottu sen kisan alle, johon ne aikanaan kuuluivat. Vuoden 2026 tapahtumat on pidetty.</p>
 
+  <div class="archive">
   {groups.map((group) => (
     <section class="group" id={group.slug}>
       <h2 class={group.slug === 'pimia-2026' ? 'now' : undefined}>{group.title}</h2>
@@ -25,6 +26,7 @@ const groups = groupPosts((await getCollection('arkisto')).sort(byDateDesc));
       </ul>
     </section>
   ))}
+  </div>
 
   <p>Tapahtumilla oli myös omat sivunsa. Ne ovat <a href="/sivut/">vanhojen sivujen</a> listassa.</p>
 </Site>

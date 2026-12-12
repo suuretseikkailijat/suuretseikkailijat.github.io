@@ -5,7 +5,7 @@
   --line: #2c312b;
   --lamp: #e0a15a;
   --lamp-2: #f0c48a;
-  --max: 72rem;
+  --max: 76rem;
   color-scheme: dark;
 }
 
@@ -82,10 +82,37 @@ img { max-width: 100%; height: auto; }
 main { padding: 2rem 0 4rem; }
 
 h1, h2, h3 { font-weight: 650; line-height: 1.2; }
-.page-title { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 0.7rem; }
-.quote { max-width: 40rem; color: var(--muted); margin: 0 0 1.2rem; }
-.intro { max-width: 40rem; margin-top: 0; }
-main p { max-width: 40rem; }
+.page-title { font-size: clamp(1.8rem, 3vw, 2.6rem); margin: 0 0 0.7rem; }
+.quote { color: var(--muted); margin: 0 0 1.2rem; }
+
+.front {
+  display: grid;
+  gap: 1.6rem;
+  align-items: center;
+}
+.front img { display: block; width: 100%; }
+@media (min-width: 960px) {
+  .front {
+    grid-template-columns: minmax(0, 1.15fr) minmax(22rem, 0.85fr);
+    gap: 3rem;
+  }
+  main { padding: 2.5rem 0 4.5rem; }
+}
+
+.copy, .article {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+.intro { margin-top: 0; }
+
+@media (min-width: 1000px) {
+  .archive {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+    align-items: start;
+  }
+}
 
 .years, .list { list-style: none; padding: 0; margin: 0; }
 .years li, .list li { border-top: 1px solid var(--line); }
@@ -108,8 +135,7 @@ main p { max-width: 40rem; }
 .group h2 { font-size: 1.3rem; margin-bottom: 0.3rem; }
 .group h2.now { color: var(--lamp); }
 
-.article { max-width: 42rem; }
-.article h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0.15rem 0 1rem; }
+.article h1 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0.15rem 0 1rem; }
 .prose h1, .prose h2, .prose h3 { line-height: 1.25; }
 .prose p, .prose ul, .prose ol, .prose table, .prose blockquote { margin: 0.75rem 0; }
 .prose ul, .prose ol { padding-left: 1.2rem; }
