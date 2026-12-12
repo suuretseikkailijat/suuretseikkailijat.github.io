@@ -20,13 +20,12 @@ Sävyt ovat `src/styles/site.css` -tiedoston muuttujissa. Liukuvärejä ei ole.
 
 | | | |
 |---|---|---|
-| **Tekstin tausta** | `#1c211b` | Yö, hieman palkkia vaaleampi, jotta teksti erottuu |
-| **Palkki** | `#0e110d` | Ylä- ja alapalkki. Sama yö, syvempi |
-| **Teksti** | `#e6e2d8` | Lämmin valkoinen, leipäteksti ja sivuston nimi |
-| **Himmeä teksti** | `#9a958a` | Lainaukset, päivämäärät, alapalkin selite |
-| **Viiva** | `#2c312b` | Ylä- ja alapalkin erotin |
-| **Lamppu** | `#e0a15a` | Linkin teksti, valittu sivu, tämän vuoden kisa |
-| **Lamppu, hover** | `#f0c48a` | Sama meripihka vaaleampana |
-| **Kuutamo** | `#d5e4ee` | Otsikot. Viileä, jotta ne nousevat lämpimästä tekstistä |
-| **Sammal** | `#c5d0b4` | Valikko levossa. Hover ja valittu sivu vaihtuvat lampuksi |
-| **Heijaste** | `#9ebfd4` | Ikonit. Hoverissa `#d5e6f0` |
+| **Tekstin tausta** | `#181d18` | Hieman syvempi vihertävä yö |
+| **Palkki** | `#0d100d` | Ylä- ja alapalkki, selkeä rajaus taustaan |
+| **Viiva** | `#282e28` | Hienovarainen erotin, sama sävyperhe kuin tausta |
+| **Otsikot** | `#eef3f6` | Vaalea, aavistuksen viileä valkoinen |
+| **Teksti** | `#c9d1cc` | Viileä harmaavalkoinen, leipäteksti ja sivuston nimi |
+| **Himmeä teksti ja valikko** | `#858f88` | Lainaukset, päivämäärät, alapalkin selite ja valikko levossa. Hover ja valittu sivu vaihtuvat lampuksi |
+| **Lamppu** | `#e5a352` | Linkin teksti, valittu sivu, tämän vuoden kisa. Ainoa lämmin väri |
+| **Lamppu, hover** | `#f4c686` | Kirkkaampi meripihka |
+| **Heijaste** | `#7fa6be` | Ikonit. Hoverissa `#c8dfed` |
