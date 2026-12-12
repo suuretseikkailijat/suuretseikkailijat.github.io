@@ -1,0 +1,65 @@
+---
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Suuret Seikkailijat ry järjestää seikkailullista toimintaa Oulussa ja sen ympäristössä.' } = Astro.props;
+const path = Astro.url.pathname;
+const links = [
+  ['/', 'Etusivu'],
+  ['/pimia/', 'Pimiä'],
+  ['/tapahtumat/', 'Tapahtumat'],
+  ['/arkisto/', 'Arkisto'],
+  ['/yhdistys/', 'Yhdistys'],
+  ['/yhteys/', 'Yhteys'],
+];
+const pageTitle = title === 'Suuret Seikkailijat' ? title : `${title} · Suuret Seikkailijat`;
+---
+
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/media/2021/05/suuretseikkailijat2021.png" />
+  </head>
+  <body>
+    <a class="skip" href="#sisalto">Siirry sisältöön</a>
+    <header class="site-header">
+      <div class="shell">
+        <a class="brand-row" href="/">
+          <img src="/media/2021/05/suuretseikkailijat2021.png" alt="" />
+          <span>
+            <strong>Suuret Seikkailijat</strong>
+            <span>eivät koskaan valitse helpointa reittiä</span>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Sivut">
+          {links.map(([href, label]) => (
+            <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="sisalto" class="shell">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="shell">
+        <p>Suuret Seikkailijat ry · Oulu</p>
+        <ul>
+          <li><a href="mailto:s.seikkailijat@gmail.com">s.seikkailijat@gmail.com</a></li>
+          <li><a href="https://www.facebook.com/suuretseikkailijat">Facebook</a></li>
+          <li><a href="https://instagram.com/suuretseikkailijat">Instagram</a></li>
+          <li><a href="https://gps-punch.appspot.com/">Leimaus</a></li>
+          <li><a href="/tietosuoja/">Tietosuoja</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

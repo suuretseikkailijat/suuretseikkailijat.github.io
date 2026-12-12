@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import { formatDate, byDateDesc } from '../lib/format';
+
+const posts = (await getCollection('arkisto')).sort(byDateDesc);
+const groups = new Map<string, { title: string; slug: string; posts: typeof posts }>();
+
+for (const post of posts) {
+  const title = post.data.categories?.[0] ?? 'Yleinen';
+  const slug = post.data.categorySlugs?.[0] ?? 'yleinen';
+  const group = groups.get(slug) ?? { title, slug, posts: [] };
+  group.posts.push(post);
+  groups.set(slug, group);
+}
+
+const ordered = [...groups.values()].sort((a, b) => {
+  if (a.slug === 'yleinen') return 1;
+  if (b.slug === 'yleinen') return -1;
+  return b.posts[0].data.date.valueOf() - a.posts[0].data.date.valueOf();
+});
+---
+
+<Site title="Tapahtumat" description="Suuret Seikkailijat ry:n tapahtumat vuosilta 2016–2026. Vuoden 2027 tapahtumat ovat vielä auki.">
+  <h1 class="page-title">Tapahtumat</h1>
+  <p class="lede">
+    Vanhat kirjoitukset on koottu sen vuoden tai kisan alle, johon ne WordPressissä kuuluivat. Vuoden 2026 tapahtumat on pidetty. Vuodelle 2027 ei ole vielä ohjelmaa.
+  </p>
+
+  {ordered.map((group) => (
+    <section class="group" id={group.slug}>
+      <h2>{group.title}</h2>
+      <ul class="list">
+        {group.posts.map((post) => (
+          <li>
+            <a href={`/arkisto/${post.id}/`}>
+              <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+              <strong>{post.data.title}</strong>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <p>Tapahtumilla oli WordPressissä myös omat sivunsa. Ne ovat tallella <a href="/sivut/">vanhojen sivujen</a> listassa.</p>
+</Site>

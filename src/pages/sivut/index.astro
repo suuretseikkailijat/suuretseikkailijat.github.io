@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import EntryList from '../../components/EntryList.astro';
+import { byDateDesc } from '../../lib/format';
+
+const entries = (await getCollection('sivut')).sort(byDateDesc);
+---
+
+<Site title="Vanhat sivut" description="WordPress-sivut, jotka eivät olleet blogikirjoituksia.">
+  <h1 class="page-title">Vanhat sivut</h1>
+  <p class="lede">Nämä olivat WordPressissä sivuja, eivät kirjoituksia: tapahtumien esittelyt, ohjeet, kartat ja rekisteriseloste. Rekisteriseloste on myös osoitteessa <a href="/tietosuoja/">Tietosuoja</a>.</p>
+  <EntryList entries={entries} folder="sivut" />
+</Site>

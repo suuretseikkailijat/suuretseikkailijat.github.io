@@ -1,0 +1,31 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import { formatDate } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('sivut');
+  return entries.map((entry) => ({ params: { slug: entry.id } }));
+}
+
+const { slug } = Astro.params;
+const entry = await getEntry('sivut', slug);
+if (!entry) {
+  throw new Error(`Sivu puuttuu: ${slug}`);
+}
+const { Content } = await render(entry);
+---
+
+<Site title={entry.data.title}>
+  <article class="article">
+    <p class="meta">
+      <time datetime={entry.data.date.toISOString().slice(0, 10)}>{formatDate(entry.data.date)}</time>
+      · vanha sivu
+    </p>
+    <h1>{entry.data.title}</h1>
+    <div class="prose">
+      <Content />
+    </div>
+    <p class="source">Alkuperäinen osoite: {entry.data.oldUrl}</p>
+  </article>
+</Site>

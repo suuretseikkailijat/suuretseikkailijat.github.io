@@ -1,0 +1,20 @@
+---
+import { getEntry, render } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import { formatDate } from '../lib/format';
+
+const entry = await getEntry('sivut', '181-2');
+if (!entry) {
+  throw new Error('Rekisteriseloste puuttuu.');
+}
+const { Content } = await render(entry);
+---
+
+<Site title="Tietosuoja" description="Suuret Seikkailijat ry:n rekisteriseloste.">
+  <article class="article">
+    <p class="meta">Julkaistu {formatDate(entry.data.date)}. Teksti on tuotu WordPress-sivulta {entry.data.oldUrl}.</p>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Site>

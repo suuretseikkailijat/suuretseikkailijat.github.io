@@ -1,14 +1,13 @@
 # suuretseikkailijat.github.io
 
-[Suuretseikkailijat.com](https://suuretseikkailijat.com) – verkkosivut, julkaisu GitHub Pagesissa.
+[Suuretseikkailijat.com](https://suuretseikkailijat.com) – verkkosivut. Esikatselu julkaistaan osoitteessa [suuretseikkailijat.github.io](https://suuretseikkailijat.github.io), kunnes domainin DNS osoitetaan GitHub Pagesiin.
 
-Staattinen Astro-sivusto. Julkaisu on GitHub Actions → GitHub Pages (`withastro/action@v3`), sama malli kuin [arctic-ai-ry.github.io](https://github.com/arctic-ai-ry/arctic-ai-ry.github.io).
+Sisältö on tuotu WordPressistä. Kaikki julkaistut kirjoitukset ja sivut ovat tallella. Kommentteja ei tuotu. Etusivu ei esittele vuoden 2026 kisoja tulevina: ne on pidetty, ja vuoden 2027 tapahtumat ovat vielä auki.
 
 | | |
 |---|---|
-| **Organisaatio** | [suuretseikkailijat](https://github.com/suuretseikkailijat) |
-| **Sivusto** | [suuretseikkailijat.com](https://suuretseikkailijat.com) |
-| **Pages** | GitHub Actions (`workflow`) |
-| **Node CI:ssä** | 24 |
+| **Kehys** | [Astro](https://astro.build/) 5 |
+| **Julkaisu** | GitHub Actions → GitHub Pages |
+| **Tuonti** | `npm run import` hakee tekstit ja kuvat WordPressistä uudelleen |
 
-Sivuston lähdekoodi (Astro-projekti) tulee tähän repositorioon. Actions-julkaisu onnistuu, kun `package.json` ja Astro-konfiguraatio ovat `main`-haarassa.
+Vanhat osoitteet, kuten `/2026/06/02/pimia-2026/`, ohjaavat arkiston vastaavalle sivulle.

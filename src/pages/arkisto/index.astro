@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import EntryList from '../../components/EntryList.astro';
+import { byDateDesc } from '../../lib/format';
+
+const entries = (await getCollection('arkisto')).sort(byDateDesc);
+---
+
+<Site title="Arkisto" description="Kaikki Suuret Seikkailijat -sivuston vanhat kirjoitukset vuodesta 2016.">
+  <h1 class="page-title">Arkisto</h1>
+  <p class="lede">Jokainen WordPress-kirjoitus on täällä, myös lyhyet uutiset radoista ja kausista. Kommentteja ei tuotu.</p>
+  <EntryList entries={entries} folder="arkisto" />
+</Site>

@@ -1,0 +1,18 @@
+{
+  "name": "suuretseikkailijat.github.io",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "import": "uv run --with httpx --with beautifulsoup4 scripts/import_wp.py"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.6.1",
+    "astro": "^5.16.6"
+  }
+}
