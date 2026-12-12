@@ -1,39 +1,67 @@
 ---
 import Site from '../layouts/Site.astro';
 import Icon from '../components/Icon.astro';
+
+const photos = [
+  ['/media/2019/10/9P1A6978-scaled.jpg', 'Pyöriä teltan alla yöllä.'],
+  ['/media/2019/10/9P1A6861.jpg', 'Joukkue karttojen äärellä ennen lähtöä.'],
+  ['/media/2019/10/9P1A6994.jpg', 'Tapahtuman lippu pimeässä.'],
+  ['/media/2019/10/9P1A6910.jpg', 'Reitin suunnittelua käytävällä.'],
+  ['/media/2019/10/9P1A6897.jpg', 'Karttoja lähtöpöydällä.'],
+  ['/media/2019/10/9P1A6947.jpg', 'Rastien merkitsemistä karttaan.'],
+];
 ---
 
 <Site title="Suuret Seikkailijat" description="Suuret Seikkailijat ry järjestää seikkailullista toimintaa Oulussa. Päätapahtuma on ollut syksyinen Pimiä. Vuoden 2026 kisat on pidetty, vuoden 2027 suunnitelma on vielä auki.">
   <section class="front">
-    <img src="/media/2019/10/9P1A7030.jpg" alt="Pimiän osallistujia suunnittelemassa reittiä otsalamppujen valossa." />
-    <div>
-  <h1 class="page-title">Suuret Seikkailijat ry</h1>
-  <p class="quote">Suuret Seikkailijat eivät koskaan valitse helpointa reittiä. — Rölli</p>
+    <div class="front-top">
+      <div>
+        <h1 class="page-title">Suuret Seikkailijat ry</h1>
+        <p class="quote">Suuret Seikkailijat eivät koskaan valitse helpointa reittiä. — Rölli</p>
+        <p>
+          Suuret Seikkailijat on oululainen yhdistys. Järjestämme seikkailullista toimintaa Oulussa ja sen ympäristössä, useimmiten rogainingin tapaan: joukkue liikkuu yhdessä, kartta on mukana ja rasteja on enemmän kuin ehditään kiertää.
+        </p>
+        <p>
+          Mukana on yleensä ripaus huonoa huumoria. Nimi vaihtui vuonna 2019, kun Oulu Rogaa ja Rollaa jatkoi Suuret Seikkailijat ry:nä. Rogaining jäi, ja tapahtumiin tuli lisää seikkailua.
+        </p>
+      </div>
+      <div>
+        <ul class="shots">
+          {photos.map(([src, alt]) => (
+            <li>
+              <a href="/arkisto/pimea-seikkailu-2019-kuvia/">
+                <img src={src} alt={alt} />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="shots-note"><a href="/arkisto/pimea-seikkailu-2019-kuvia/">Kuvia Pimiästä 2019</a></p>
+      </div>
+    </div>
 
-  <p>
-    Suuret Seikkailijat on oululainen yhdistys. Järjestämme seikkailullista toimintaa Oulussa ja sen ympäristössä, useimmiten rogainingin tapaan: joukkue liikkuu yhdessä, kartta on mukana ja rasteja on enemmän kuin ehditään kiertää.
-  </p>
-  <p>
-    Mukana on yleensä ripaus huonoa huumoria. Nimi vaihtui vuonna 2019, kun Oulu Rogaa ja Rollaa jatkoi Suuret Seikkailijat ry:nä. Rogaining jäi, ja tapahtumiin tuli lisää seikkailua.
-  </p>
-
-  <h2>Mitä teemme</h2>
-  <p>
-    Vuoden päätapahtuma on ollut syksyinen <a href="/pimia/">Pimiä</a>: yöretki pyörällä tai jalan, muutaman tunnin sarjoissa. Reitin saa valita itse. Kartta ja rastimääritteet jaetaan paikan päällä, ja leimaus tehdään kännykällä.
-  </p>
-  <p>
-    Vuosien varrella on järjestetty myös Canyon Rogaining ja Rogainingin SM-kisat. Vanhat kutsut, bulletinit, kartat ja kuvat ovat <a href="/arkisto/">arkistossa</a>.
-  </p>
-  <p>
-    Vuoden 2026 Juhla-Pimiä on pidetty. Vuoden 2027 tapahtumista ei ole vielä päätöstä. Kun se syntyy, se kerrotaan tällä sivulla.
-  </p>
-
-  <h2>Yhteys</h2>
-  <p>
-    Yhdistyksen tavoittaa osoitteesta <a href="mailto:s.seikkailijat@gmail.com"><Icon name="mail" />s.seikkailijat@gmail.com</a>.
-    Kuulumisia on myös <a href="https://www.facebook.com/suuretseikkailijat"><Icon name="facebook" />Facebookissa</a> ja <a href="https://instagram.com/suuretseikkailijat"><Icon name="instagram" />Instagramissa</a>.
-    Tarkemmat tiedot ovat <a href="/yhdistys/">yhdistyksen sivulla</a>.
-  </p>
+    <div class="front-cols">
+      <div>
+        <h2>Mitä teemme</h2>
+        <p>
+          Vuoden päätapahtuma on ollut syksyinen <a href="/pimia/">Pimiä</a>: yöretki pyörällä tai jalan, muutaman tunnin sarjoissa. Reitin saa valita itse. Kartta ja rastimääritteet jaetaan paikan päällä, ja leimaus tehdään kännykällä.
+        </p>
+        <p>
+          Vuosien varrella on järjestetty myös Canyon Rogaining ja Rogainingin SM-kisat. Vanhat kutsut, bulletinit, kartat ja kuvat ovat <a href="/arkisto/">arkistossa</a>.
+        </p>
+        <p>
+          Vuoden 2026 Juhla-Pimiä on pidetty. Vuoden 2027 tapahtumista ei ole vielä päätöstä. Kun se syntyy, se kerrotaan tällä sivulla.
+        </p>
+      </div>
+      <div>
+        <h2>Yhteys</h2>
+        <p>
+          Yhdistyksen tavoittaa osoitteesta <a href="mailto:s.seikkailijat@gmail.com"><Icon name="mail" />s.seikkailijat@gmail.com</a>.
+        </p>
+        <p>
+          Kuulumisia on myös <a href="https://www.facebook.com/suuretseikkailijat"><Icon name="facebook" />Facebookissa</a> ja <a href="https://instagram.com/suuretseikkailijat"><Icon name="instagram" />Instagramissa</a>.
+          Tarkemmat tiedot ovat <a href="/yhdistys/">yhdistyksen sivulla</a>.
+        </p>
+      </div>
     </div>
   </section>
 </Site>
