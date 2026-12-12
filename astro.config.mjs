@@ -13,6 +13,8 @@ for (const [from, to] of Object.entries(rawRedirects)) {
     redirects[from] = { status: 301, destination: to };
   }
 }
+redirects['/tapahtumat'] = { status: 301, destination: '/arkisto/' };
+redirects['/yhteys'] = { status: 301, destination: '/yhdistys/' };
 
 export default defineConfig({
   site: 'https://suuretseikkailijat.github.io',

@@ -1,47 +1,34 @@
 ---
 import { getCollection } from 'astro:content';
 import Site from '../layouts/Site.astro';
-import EntryList from '../components/EntryList.astro';
-import { byDateDesc } from '../lib/format';
+import { byDateDesc, groupPosts } from '../lib/format';
 
-const latest = (await getCollection('arkisto')).sort(byDateDesc).slice(0, 8);
+const groups = groupPosts((await getCollection('arkisto')).sort(byDateDesc));
 ---
 
-<Site title="Suuret Seikkailijat" description="Suuret Seikkailijat ry järjestää seikkailullista toimintaa Oulussa. Vuoden 2026 tapahtumat on pidetty. Vuoden 2027 suunnitelma on vielä auki.">
-  <section class="hero">
-    <p class="kicker">Yhdistys · Oulu</p>
-    <h1>Suuret Seikkailijat ry</h1>
-    <p class="lede">
-      Järjestämme seikkailullista toimintaa Oulussa ja sen ympäristössä. Vuoden päätapahtuma on ollut syksyinen Pimiä: rogaininghenkinen retki pimeään, joukkueena, pyörällä tai jalan, usein ripauksella huonoa huumoria.
-    </p>
-  </section>
-
-  <section class="cards">
-    <article class="card">
-      <p class="kicker">Kausi 2026</p>
-      <img src="/media/2026/06/PIMIA-2026.png" alt="Pimiä 2026 -juliste" />
-      <h2>Tämän vuoden kisat on pidetty</h2>
+<Site title="Suuret Seikkailijat" description="Suuret Seikkailijat ry järjestää Pimiä-tapahtuman Oulussa. Vuoden 2026 kisat on pidetty. Vuoden 2027 suunnitelma on vielä auki.">
+  <section class="home">
+    <img src="/media/2026/06/PIMIA-2026.png" alt="Pimiä 2026 -juliste. Oulu Rogaining Adventure, 25.9." />
+    <div>
+      <h1>Pimiä 2026 on pidetty</h1>
       <p>
-        Juhla-Pimiä, kymmenes kerta, pidettiin Reinilän kartanolla Oulussa. Kutsu ja bulletin ovat arkistossa siinä muodossa kuin ne aikanaan julkaistiin.
+        Juhla-Pimiä, kymmenes kerta, pidettiin Reinilän kartanolla Oulussa. Vuoden 2027 tapahtumista ei ole päätöstä.
       </p>
-      <div class="actions">
-        <a class="button" href="/arkisto/pimia-2026/">Pimiä 2026</a>
-        <a class="button-quiet" href="/arkisto/pimia-2026-bulletin/">Bulletin</a>
-      </div>
-    </article>
-    <article class="card">
-      <p class="kicker">Kausi 2027</p>
-      <h2>Vielä auki</h2>
-      <p>Vuoden 2027 tapahtumista ei ole päätöstä. Kun se syntyy, se kerrotaan tällä sivulla.</p>
-      <div class="actions">
-        <a class="button-quiet" href="/pimia/">Mikä Pimiä on</a>
-      </div>
-    </article>
+      <p>
+        <a href="/arkisto/pimia-2026/">Kutsu</a>
+        · <a href="/pimia/">Mikä Pimiä on</a>
+      </p>
+    </div>
   </section>
 
   <section>
-    <h2>Tuoreimmat arkistosta</h2>
-    <EntryList entries={latest} folder="arkisto" />
-    <p><a href="/arkisto/">Koko arkisto</a> · <a href="/tapahtumat/">Tapahtumat vuosittain</a> · <a href="/sivut/">Vanhat sivut</a></p>
+    <h2>Vuodet</h2>
+    <ul class="years">
+      {groups.map((group) => (
+        <li>
+          <a class={group.slug === 'pimia-2026' ? 'now' : undefined} href={`/arkisto/#${group.slug}`}>{group.title}</a>
+        </li>
+      ))}
+    </ul>
   </section>
 </Site>

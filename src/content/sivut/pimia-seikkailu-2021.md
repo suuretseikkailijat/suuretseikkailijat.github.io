@@ -28,22 +28,22 @@ wpId: "614"
 <h2>
 <a href="/arkisto/pimia-2021-joukkueet/">Pimiä 2021 – Joukkueet</a>
 </h2>
-<p>by <a href="https://suuretseikkailijat.com/author/kari/">kari</a> | Sep 21, 2021 | <a href="/tapahtumat/#pimia-2021">Pimiä 2021</a></p><p>Pimiä 2021 joukkueet ja osallistujat. Kilpailusarja valitaan pakanpäällä samalla kun joukkueen puhelin rekisteröidään.   Numero Joukkueen nimi Osallistujan nimi Osallistujan nimi Osallistujan nimi Osallistujan nimi 1 Aamuun asti Kaisa Kurvinen Matias Ekman 2 D...</p>
+<p>by <a href="https://suuretseikkailijat.com/author/kari/">kari</a> | Sep 21, 2021 | <a href="/arkisto/#pimia-2021">Pimiä 2021</a></p><p>Pimiä 2021 joukkueet ja osallistujat. Kilpailusarja valitaan pakanpäällä samalla kun joukkueen puhelin rekisteröidään.   Numero Joukkueen nimi Osallistujan nimi Osallistujan nimi Osallistujan nimi Osallistujan nimi 1 Aamuun asti Kaisa Kurvinen Matias Ekman 2 D...</p>
 
 <h2>
 <a href="/arkisto/pimia-2021-bulletin-2/">Pimiä 2021 – Bulletin 2</a>
 </h2>
-<p>by <a href="https://suuretseikkailijat.com/author/kari/">kari</a> | Sep 18, 2021 | <a href="/tapahtumat/#pimia-2021">Pimiä 2021</a></p><p>Saapuminen Tapahtumakeskuksena toimii Sky hotelli Ounasvaara. Näpyttele navigaattoriin osoitteeksi Juhannuskalliontie, 96400 Rovaniemi.   Pysäköinti Pysäköintialueena toimii Sky hotelli Ounasvaaran parkkipaikka. Huomioi parkkipaikalla oleva lähtöalue, joka on...</p>
+<p>by <a href="https://suuretseikkailijat.com/author/kari/">kari</a> | Sep 18, 2021 | <a href="/arkisto/#pimia-2021">Pimiä 2021</a></p><p>Saapuminen Tapahtumakeskuksena toimii Sky hotelli Ounasvaara. Näpyttele navigaattoriin osoitteeksi Juhannuskalliontie, 96400 Rovaniemi.   Pysäköinti Pysäköintialueena toimii Sky hotelli Ounasvaaran parkkipaikka. Huomioi parkkipaikalla oleva lähtöalue, joka on...</p>
 
 <h2>
 <a href="/arkisto/pimia-2021-bulletin-1/">Pimiä 2021 Bulletin 1</a>
 </h2>
-<p>by <a href="https://suuretseikkailijat.com/author/kari/">kari</a> | Aug 29, 2021 | <a href="/tapahtumat/#pimia-2021">Pimiä 2021</a></p><p>Pimiä Seikkailu – Bulletin 1 Noin kuukausi tapahtumaan ja tässä siis tarkempaa tietoa. Seuraava bulletin julkaistaan noin viikko ennen tapahtumaa ja siinä päivitettyä ohjeistusta.  Tapahtumakeskus Tapahtumakeskus sijaitsee Rovaniemen kaupungin alueella alle 10km...</p>
+<p>by <a href="https://suuretseikkailijat.com/author/kari/">kari</a> | Aug 29, 2021 | <a href="/arkisto/#pimia-2021">Pimiä 2021</a></p><p>Pimiä Seikkailu – Bulletin 1 Noin kuukausi tapahtumaan ja tässä siis tarkempaa tietoa. Seuraava bulletin julkaistaan noin viikko ennen tapahtumaa ja siinä päivitettyä ohjeistusta.  Tapahtumakeskus Tapahtumakeskus sijaitsee Rovaniemen kaupungin alueella alle 10km...</p>
 
 <h2>
 <a href="/arkisto/pimia-2021/">Pimiä 2021</a>
 </h2>
-<p>by <a href="https://suuretseikkailijat.com/author/kari/">kari</a> | Aug 9, 2021 | <a href="/tapahtumat/#pimia-2021">Pimiä 2021</a></p><p>Oulu on koluttu läpi ja nyt Pimiä on vuorostaan Rovaniemellä. Pimiä on periaatteessa joukkue Rogaining kisa, mutta mukana on myös annos seikkailua ja aina pilke silmäkulmassa. Emme ota tätä liian vakavasti. Kisa kestää 8 tai 4 -tuntia, ja sitä edeltää kahden tunnin...</p>
+<p>by <a href="https://suuretseikkailijat.com/author/kari/">kari</a> | Aug 9, 2021 | <a href="/arkisto/#pimia-2021">Pimiä 2021</a></p><p>Oulu on koluttu läpi ja nyt Pimiä on vuorostaan Rovaniemellä. Pimiä on periaatteessa joukkue Rogaining kisa, mutta mukana on myös annos seikkailua ja aina pilke silmäkulmassa. Emme ota tätä liian vakavasti. Kisa kestää 8 tai 4 -tuntia, ja sitä edeltää kahden tunnin...</p>
 <p><img src="/media/2021/05/PIMIA-2021-FB-Event.png" alt=""></p>
 <p><img src="/media/2021/05/PIMIA-2021-FB-Event.png" alt=""></p>
 <p><img src="/media/2021/05/PIMIA-2021-FB-Event.png" alt=""></p>

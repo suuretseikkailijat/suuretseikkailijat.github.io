@@ -212,7 +212,7 @@ def main() -> None:
         records.append(("page", page, slug, {"wpId": str(page["id"])}))
 
     for category in categories:
-        routes[f"/category/{category['slug']}"] = f"/tapahtumat/#{category['slug']}"
+        routes[f"/category/{category['slug']}"] = f"/arkisto/#{category['slug']}"
 
     media: dict[str, str] = {}
     for kind, item, slug, extra in records:

@@ -1,14 +1,30 @@
 ---
 import { getCollection } from 'astro:content';
 import Site from '../../layouts/Site.astro';
-import EntryList from '../../components/EntryList.astro';
-import { byDateDesc } from '../../lib/format';
+import { formatDate, byDateDesc, groupPosts } from '../../lib/format';
 
-const entries = (await getCollection('arkisto')).sort(byDateDesc);
+const groups = groupPosts((await getCollection('arkisto')).sort(byDateDesc));
 ---
 
-<Site title="Arkisto" description="Kaikki Suuret Seikkailijat -sivuston vanhat kirjoitukset vuodesta 2016.">
+<Site title="Arkisto" description="Suuret Seikkailijat ry:n tapahtumat ja kirjoitukset vuodesta 2016. Vuoden 2027 tapahtumat ovat vielä auki.">
   <h1 class="page-title">Arkisto</h1>
-  <p class="lede">Jokainen WordPress-kirjoitus on täällä, myös lyhyet uutiset radoista ja kausista. Kommentteja ei tuotu.</p>
-  <EntryList entries={entries} folder="arkisto" />
+  <p class="intro">Kirjoitukset on koottu sen kisan alle, johon ne aikanaan kuuluivat. Vuoden 2026 tapahtumat on pidetty.</p>
+
+  {groups.map((group) => (
+    <section class="group" id={group.slug}>
+      <h2 class={group.slug === 'pimia-2026' ? 'now' : undefined}>{group.title}</h2>
+      <ul class="list">
+        {group.posts.map((post) => (
+          <li>
+            <a href={`/arkisto/${post.id}/`}>
+              <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+              <strong>{post.data.title}</strong>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <p>Tapahtumilla oli myös omat sivunsa. Ne ovat <a href="/sivut/">vanhojen sivujen</a> listassa.</p>
 </Site>
