@@ -175,16 +175,13 @@ h1, h2, h3 { color: var(--moon); font-weight: 650; line-height: 1.2; }
 }
 .site-footer p { margin: 0 0 0.4rem; }
 .site-footer ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.55rem 1.25rem; margin: 0; }
-a:has(.icon), .copy li a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
 .icon {
-  width: 1.4rem;
-  height: 1.4rem;
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  margin-right: 0.28em;
+  vertical-align: -0.18em;
   color: var(--mark);
-  flex: none;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
