@@ -20,7 +20,8 @@ Sävyt ovat `src/styles/site.css` -tiedoston muuttujissa. Liukuvärejä ei ole.
 
 | | | |
 |---|---|---|
-| **Tausta** | `#121410` | Lähes musta, hitusen oliivi |
+| **Tekstin tausta** | `#1c211b` | Yö, hieman palkkia vaaleampi, jotta teksti erottuu |
+| **Palkki** | `#0e110d` | Ylä- ja alapalkki. Sama yö, syvempi |
 | **Teksti** | `#e6e2d8` | Lämmin valkoinen, leipäteksti ja sivuston nimi |
 | **Himmeä teksti** | `#9a958a` | Lainaukset, päivämäärät, alapalkin selite |
 | **Viiva** | `#2c312b` | Ylä- ja alapalkin erotin |
