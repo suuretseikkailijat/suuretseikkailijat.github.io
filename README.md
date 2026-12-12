@@ -6,7 +6,7 @@ Sisältö on tuotu WordPressistä ja Oulu Rogaa -blogista. Kaikki julkaistut kir
 
 | | |
 |---|---|
-| **Kehys** | [Astro](https://astro.build/) 5 |
+| **Kehys** | [Astro](https://astro.build/) 7 |
 | **Julkaisu** | GitHub Actions → GitHub Pages |
 | **Tuonti** | `npm run import` hakee tekstit ja kuvat WordPressistä uudelleen |
 

@@ -12,7 +12,7 @@
     "import": "uv run --with httpx --with beautifulsoup4 scripts/import_wp.py"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.6.1",
-    "astro": "^5.16.6"
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1"
   }
 }
