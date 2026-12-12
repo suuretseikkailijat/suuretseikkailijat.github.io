@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import Icon from '../components/Icon.astro';
 
 interface Props {
   title: string;
@@ -51,11 +52,11 @@ const pageTitle = title === 'Suuret Seikkailijat' ? title : `${title} · Suuret 
       <div class="shell">
         <p>Suuret Seikkailijat ry · Oulu</p>
         <ul>
-          <li><a href="mailto:s.seikkailijat@gmail.com">s.seikkailijat@gmail.com</a></li>
-          <li><a href="https://www.facebook.com/suuretseikkailijat">Facebook</a></li>
-          <li><a href="https://instagram.com/suuretseikkailijat">Instagram</a></li>
-          <li><a href="https://gps-punch.appspot.com/">Leimaus</a></li>
-          <li><a href="/tietosuoja/">Tietosuoja</a></li>
+          <li><a href="mailto:s.seikkailijat@gmail.com"><Icon name="mail" />s.seikkailijat@gmail.com</a></li>
+          <li><a href="https://www.facebook.com/suuretseikkailijat"><Icon name="facebook" />Facebook</a></li>
+          <li><a href="https://instagram.com/suuretseikkailijat"><Icon name="instagram" />Instagram</a></li>
+          <li><a href="https://gps-punch.appspot.com/"><Icon name="punch" />Leimaus</a></li>
+          <li><a href="/tietosuoja/"><Icon name="shield" />Tietosuoja</a></li>
         </ul>
       </div>
     </footer>

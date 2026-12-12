@@ -150,4 +150,19 @@ h1, h2, h3 { font-weight: 650; line-height: 1.2; }
   color: var(--muted);
 }
 .site-footer p { margin: 0 0 0.4rem; }
-.site-footer ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin: 0; }
+.site-footer ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.55rem 1.25rem; margin: 0; }
+a:has(.icon), .copy li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
