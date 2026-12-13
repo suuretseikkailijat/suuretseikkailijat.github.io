@@ -22,6 +22,11 @@ const pageTitle = title === 'Suuret Seikkailijat' ? title : `${title} · Suuret 
 <html lang="fi">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -29,6 +34,7 @@ const pageTitle = title === 'Suuret Seikkailijat' ? title : `${title} · Suuret 
   </head>
   <body>
     <a class="skip" href="#sisalto">Siirry sisältöön</a>
+    <svg class="route" aria-hidden="true"></svg>
     <header class="site-header">
       <div class="shell head">
         <a class="brand" href="/">
@@ -46,6 +52,7 @@ const pageTitle = title === 'Suuret Seikkailijat' ? title : `${title} · Suuret 
       </div>
     </header>
     <main id="sisalto" class="shell">
+      <canvas class="contours" aria-hidden="true"></canvas>
       <slot />
     </main>
     <footer class="site-footer">
@@ -60,5 +67,721 @@ const pageTitle = title === 'Suuret Seikkailijat' ? title : `${title} · Suuret 
         </ul>
       </div>
     </footer>
+    <script is:inline>
+      (function () {
+        const root = document.documentElement;
+        const motion = root.classList.contains('motion');
+
+        const route = document.querySelector('.route');
+        const svgNS = 'http://www.w3.org/2000/svg';
+
+        function svgEl(name) {
+          return document.createElementNS(svgNS, name);
+        }
+
+        const dents = [];
+        let finger = null;
+        let fieldOrigin = { x: 0, y: 0, w: 1, h: 1 };
+        let waveX = 280;
+        let waveY = 340;
+        let bumps = [];
+
+        function contourScales(span) {
+          const viewW = window.innerWidth;
+          const viewH = Math.max(window.innerHeight, 1);
+          const widthBasis = Math.max(span, Math.min(viewW, 1680));
+          const wide = Math.min(1, Math.max(0, (widthBasis - 480) / 900));
+          return {
+            waveX: Math.max(150, widthBasis * (0.82 - wide * 0.58)),
+            waveY: Math.max(170, viewH * 0.62),
+          };
+        }
+
+        function poseBump(bump, now) {
+          const angle = now * bump.spin + bump.phase;
+          return {
+            x: bump.homeX + Math.sin(angle) * bump.orbit,
+            y: bump.homeY + Math.cos(angle * bump.tilt) * bump.orbit * 0.7,
+          };
+        }
+
+        function placeBumps() {
+          const step = waveY * 2.15;
+          const count = Math.min(20, Math.ceil(fieldOrigin.h / Math.max(step, 1)) + 1);
+          const now = performance.now();
+          const next = [];
+          for (let i = 0; i < count; i++) {
+            const wander = Math.sin(i * 2.399) * 0.3 + Math.cos(i * 1.171) * 0.18;
+            const bump = {
+              homeX: fieldOrigin.w * (0.48 + wander),
+              homeY: i * step + Math.sin(i * 1.73) * waveY * 0.55,
+              r: (waveX * 0.38 + waveY * 0.2) * (0.62 + (i % 4) * 0.16),
+              power: (i % 3 === 0 ? -1 : 1) * (0.42 + (i % 5) * 0.09),
+              phase: i * 2.17,
+              tilt: 0.61 + (i % 4) * 0.17,
+              orbit: Math.min(110, Math.max(52, waveX * 0.28)),
+              spin: (Math.PI * 2) / (14000 + (i % 5) * 2200),
+            };
+            const posed = motion ? poseBump(bump, now) : { x: bump.homeX, y: bump.homeY };
+            bump.x = posed.x;
+            bump.y = posed.y;
+            bump.paintedX = posed.x;
+            bump.paintedY = posed.y;
+            next.push(bump);
+          }
+          bumps = next;
+        }
+        let coursePoints = [];
+        let courseAmp = 24;
+
+        function syncOrigin() {
+          const main = document.querySelector('main');
+          if (!main) return;
+          const box = main.getBoundingClientRect();
+          fieldOrigin = {
+            x: box.left + window.scrollX,
+            y: box.top + window.scrollY,
+            w: Math.max(box.width, 1),
+            h: Math.max(main.offsetHeight, 1),
+          };
+          const scales = contourScales(box.width);
+          waveX = scales.waveX;
+          waveY = scales.waveY;
+          placeBumps();
+        }
+
+        function waveHeight(px, py) {
+          const nx = px / waveX;
+          const ny = py / waveY;
+          return Math.sin(nx * 2.03 + ny * 1.37) * 0.5
+            + Math.sin(nx * 3.71 - ny * 0.67 + 1.15) * 0.36
+            + Math.cos(nx * 0.79 + ny * 2.89 + 0.42) * 0.32
+            + Math.sin(nx * 5.17 + ny * 4.11 + 2.2) * 0.18
+            + Math.cos(nx * 1.93 - ny * 3.47 + 0.8) * 0.24
+            + Math.sin(nx * 0.41 + ny * 0.53 + 2.7) * 0.28;
+        }
+
+        function bumpHeight(px, py) {
+          let height = 0;
+          for (let i = 0; i < bumps.length; i++) {
+            const bump = bumps[i];
+            const dx = px - bump.x;
+            const dy = py - bump.y;
+            const reach = bump.r * 3;
+            if (dx > reach || dy > reach || dx < -reach || dy < -reach) continue;
+            height += bump.power * Math.exp(-(dx * dx + dy * dy) / (bump.r * bump.r));
+          }
+          return height;
+        }
+
+        function terrainBase(px, py) {
+          return waveHeight(px, py) + bumpHeight(px, py);
+        }
+
+        function markHeight(x, y) {
+          let height = 0;
+          for (let i = 0; i < dents.length; i++) height += dentAt(dents[i], x, y);
+          if (finger) height += dentAt(finger, x, y);
+          return height;
+        }
+
+        function dentAt(mark, x, y) {
+          const dx = x - mark.x;
+          const dy = y - mark.y;
+          const reach = mark.r * 3;
+          if (dx > reach || dy > reach || dx < -reach || dy < -reach) return 0;
+          return mark.power * Math.exp(-(dx * dx + dy * dy) / (mark.r * mark.r));
+        }
+
+        function terrain(x, y) {
+          return terrainBase(x - fieldOrigin.x, y - fieldOrigin.y) + markHeight(x, y);
+        }
+
+        function coursePath(points, amp) {
+          const n = (value) => value.toFixed(1);
+          let d = 'M ' + n(points[0].x) + ' ' + n(points[0].y);
+          for (let i = 0; i < points.length - 1; i++) {
+            const a = points[i];
+            const b = points[i + 1];
+            const midY = (a.y + b.y) / 2;
+            const sampleX = (a.x + b.x) / 2;
+            const step = Math.max(12, waveX * 0.07);
+            const cross = terrain(sampleX + step, midY) - terrain(sampleX - step, midY);
+            const cap = Math.min(amp * 1.6, Math.abs(b.y - a.y) * 0.55);
+            const pull = Math.max(-cap, Math.min(cap, -cross * 28));
+            const midX = sampleX + pull;
+            d += ' C ' + n(a.x + pull * 0.2) + ' ' + n(a.y + (midY - a.y) * 0.55)
+              + ', ' + n(midX) + ' ' + n(a.y + (midY - a.y) * 0.82)
+              + ', ' + n(midX) + ' ' + n(midY);
+            d += ' C ' + n(midX) + ' ' + n(midY + (b.y - midY) * 0.18)
+              + ', ' + n(b.x + pull * 0.2) + ' ' + n(midY + (b.y - midY) * 0.45)
+              + ', ' + n(b.x) + ' ' + n(b.y);
+          }
+          return d;
+        }
+
+        function lineOf(el) {
+          const box = el.getBoundingClientRect();
+          const size = parseFloat(getComputedStyle(el).fontSize) || 20;
+          return box.top + window.scrollY + size * 0.52;
+        }
+
+        function densify(points) {
+          const out = [points[0]];
+          for (let i = 0; i < points.length - 1; i++) {
+            const a = points[i];
+            const b = points[i + 1];
+            const steps = Math.max(1, Math.ceil(Math.abs(b.y - a.y) / 220));
+            for (let step = 1; step < steps; step++) {
+              const t = step / steps;
+              out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+            }
+            out.push(b);
+          }
+          return out;
+        }
+
+        function place() {
+          if (!route) return;
+          const main = document.querySelector('main');
+          const title = main && main.querySelector('h1');
+          const maxScroll = root.scrollHeight - window.innerHeight;
+          const longPage = !!title && root.scrollHeight > 2200 && maxScroll > 240;
+          route.classList.toggle('is-on', longPage);
+          route.replaceChildren();
+          if (!longPage || !main || !title) {
+            coursePoints = [];
+            route.style.clipPath = '';
+            return;
+          }
+
+          syncOrigin();
+          const mainBox = main.getBoundingClientRect();
+          const pad = parseFloat(getComputedStyle(main).paddingLeft) || 0;
+          const edge = mainBox.left + pad;
+          const x = mainBox.left + window.scrollX + pad * 0.46;
+          const radius = Math.min(11, pad * 0.16);
+          const amp = Math.min(24, pad * 0.32);
+          const controls = [...main.querySelectorAll('h2')].flatMap((heading) => {
+            const box = heading.getBoundingClientRect();
+            if (box.left > edge + 36) return [];
+            return [{ x, y: lineOf(heading) }];
+          });
+
+          const side = radius * 2.15;
+          const triH = side * Math.sqrt(3) / 2;
+          const startY = lineOf(title);
+          const startTip = { x, y: startY + (triH * 2) / 3 };
+          const height = Math.max(document.body.scrollHeight, root.scrollHeight);
+          const finish = { x, y: mainBox.bottom + window.scrollY - radius - 22 };
+          route.dataset.penStart = String(startTip.y);
+          route.dataset.penEnd = String(finish.y + radius);
+          const points = densify([startTip, ...controls, finish].sort((a, b) => a.y - b.y));
+          coursePoints = points;
+          courseAmp = amp;
+
+          const path = svgEl('path');
+          path.setAttribute('class', 'route-line');
+          path.setAttribute('d', coursePath(points, amp));
+          route.append(path);
+          controls.forEach((point) => {
+            const circle = svgEl('circle');
+            circle.setAttribute('class', 'route-control');
+            circle.setAttribute('cx', point.x.toFixed(1));
+            circle.setAttribute('cy', point.y.toFixed(1));
+            circle.setAttribute('r', radius.toFixed(1));
+            route.append(circle);
+          });
+
+          const top = startY - triH / 3;
+          const start = svgEl('polygon');
+          start.setAttribute('class', 'route-start');
+          start.setAttribute('points', [
+            [x, startTip.y],
+            [x - side / 2, top],
+            [x + side / 2, top],
+          ].map((pair) => pair[0].toFixed(1) + ',' + pair[1].toFixed(1)).join(' '));
+          route.append(start);
+
+          [radius, radius * 0.55].forEach((ring) => {
+            const circle = svgEl('circle');
+            circle.setAttribute('class', 'route-finish');
+            circle.setAttribute('cx', finish.x.toFixed(1));
+            circle.setAttribute('cy', finish.y.toFixed(1));
+            circle.setAttribute('r', ring.toFixed(1));
+            route.append(circle);
+          });
+
+          const width = root.clientWidth;
+          const boxHeight = Math.max(height, finish.y + radius + 36);
+          route.setAttribute('width', String(width));
+          route.setAttribute('height', String(boxHeight));
+          route.setAttribute('viewBox', '0 0 ' + width + ' ' + boxHeight);
+          route.style.width = width + 'px';
+          route.style.height = boxHeight + 'px';
+          draw();
+        }
+
+        function contourInk(alpha) {
+          const hex = getComputedStyle(root).getPropertyValue('--contour').trim() || '#c9a070';
+          const value = parseInt(hex.slice(1), 16);
+          if (!Number.isFinite(value)) return 'rgba(201,160,112,' + alpha + ')';
+          return 'rgba(' + ((value >> 16) & 255) + ',' + ((value >> 8) & 255) + ',' + (value & 255) + ',' + alpha + ')';
+        }
+
+        let sheet = null;
+        let paintedFinger = null;
+        let retired = [];
+
+        function trace(ctx, c0, r0, c1, r1, marked) {
+          const cell = sheet.cell;
+          const cols = sheet.cols;
+          const base = sheet.base;
+          const levels = sheet.levels;
+          const last = marked ? levels.length : sheet.baseLevels;
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'butt';
+          for (let n = 0; n < last; n++) {
+            const band = levels[n];
+            const level = band.level;
+            ctx.beginPath();
+            let any = false;
+            for (let row = r0; row < r1; row++) {
+              const rowBase = row * cols;
+              const nextBase = (row + 1) * cols;
+              for (let col = c0; col < c1; col++) {
+                let h00 = base[rowBase + col];
+                let h10 = base[rowBase + col + 1];
+                let h11 = base[nextBase + col + 1];
+                let h01 = base[nextBase + col];
+                if (marked) {
+                  const x = fieldOrigin.x + col * cell;
+                  const y = fieldOrigin.y + row * cell;
+                  h00 += markHeight(x, y);
+                  h10 += markHeight(x + cell, y);
+                  h11 += markHeight(x + cell, y + cell);
+                  h01 += markHeight(x, y + cell);
+                }
+                const mask = (h00 >= level ? 1 : 0)
+                  | (h10 >= level ? 2 : 0)
+                  | (h11 >= level ? 4 : 0)
+                  | (h01 >= level ? 8 : 0);
+                if (mask === 0 || mask === 15) continue;
+                any = true;
+                const cross = (from, to) => {
+                  const span = to - from;
+                  const t = span === 0 ? 0.5 : (level - from) / span;
+                  return t < 0 ? 0 : t > 1 ? 1 : t;
+                };
+                const top = [col * cell + cell * cross(h00, h10), row * cell];
+                const right = [(col + 1) * cell, row * cell + cell * cross(h10, h11)];
+                const bottom = [col * cell + cell * cross(h01, h11), (row + 1) * cell];
+                const left = [col * cell, row * cell + cell * cross(h00, h01)];
+                const seg = (a, b) => {
+                  ctx.moveTo(a[0], a[1]);
+                  ctx.lineTo(b[0], b[1]);
+                };
+                const centerHigh = (h00 + h10 + h11 + h01) / 4 >= level;
+                if (mask === 1) seg(left, top);
+                else if (mask === 2) seg(top, right);
+                else if (mask === 3) seg(left, right);
+                else if (mask === 4) seg(right, bottom);
+                else if (mask === 5) {
+                  if (centerHigh) { seg(left, bottom); seg(top, right); }
+                  else { seg(left, top); seg(right, bottom); }
+                } else if (mask === 6) seg(top, bottom);
+                else if (mask === 7) seg(left, bottom);
+                else if (mask === 8) seg(bottom, left);
+                else if (mask === 9) seg(top, bottom);
+                else if (mask === 10) {
+                  if (centerHigh) { seg(top, left); seg(right, bottom); }
+                  else { seg(top, right); seg(bottom, left); }
+                } else if (mask === 11) seg(right, bottom);
+                else if (mask === 12) seg(right, left);
+                else if (mask === 13) seg(top, right);
+                else if (mask === 14) seg(left, top);
+              }
+            }
+            if (!any) continue;
+            ctx.strokeStyle = band.ink;
+            ctx.lineWidth = band.width;
+            ctx.stroke();
+          }
+        }
+
+        function paintContours() {
+          const main = document.querySelector('main');
+          const canvas = document.querySelector('.contours');
+          if (!main || !(canvas instanceof HTMLCanvasElement)) return;
+          const cssW = main.clientWidth;
+          const cssH = main.clientHeight;
+          if (cssW < 2 || cssH < 2) return;
+          if (canvas.width !== cssW || canvas.height !== cssH) {
+            canvas.width = cssW;
+            canvas.height = cssH;
+          }
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, cssW, cssH);
+          syncOrigin();
+
+          const cell = Math.max(11, Math.round(Math.min(waveX, waveY) / 18));
+          const cols = Math.ceil(cssW / cell) + 1;
+          const rows = Math.ceil(cssH / cell) + 1;
+          const base = new Float32Array(cols * rows);
+          const waves = new Float32Array(cols * rows);
+          let min = Infinity;
+          let max = -Infinity;
+          for (let row = 0; row < rows; row++) {
+            for (let col = 0; col < cols; col++) {
+              const px = col * cell;
+              const py = row * cell;
+              const wave = waveHeight(px, py);
+              const height = wave + bumpHeight(px, py);
+              const index = row * cols + col;
+              waves[index] = wave;
+              base[index] = height;
+              if (height < min) min = height;
+              if (height > max) max = height;
+            }
+          }
+          const interval = 0.21;
+          const levels = [];
+          let baseLevels = 0;
+          let index = 0;
+          for (let level = Math.ceil(min / interval) * interval; level < max + 1.8; level += interval, index++) {
+            const guide = index % 5 === 0;
+            levels.push({
+              level,
+              ink: contourInk(guide ? 0.2 : 0.11),
+              width: guide ? 0.9 : 0.6,
+            });
+            if (level < max) baseLevels = levels.length;
+          }
+          sheet = { cell, cols, rows, base, waves, levels, baseLevels };
+          trace(ctx, 0, 0, cols - 1, rows - 1, false);
+          paintedFinger = null;
+          if (dents.length || finger) patchMarks(true);
+          queueHills();
+        }
+
+        function clustersFor(spots, reachMul) {
+          const canvas = document.querySelector('.contours');
+          if (!sheet || !(canvas instanceof HTMLCanvasElement) || !spots.length) return [];
+          const cell = sheet.cell;
+          const rects = [];
+          for (let i = 0; i < spots.length; i++) {
+            const spot = spots[i];
+            const lx = spot.x - fieldOrigin.x;
+            const ly = spot.y - fieldOrigin.y;
+            const reach = spot.r * reachMul;
+            const minX = Math.max(0, lx - reach);
+            const minY = Math.max(0, ly - reach);
+            const maxX = Math.min(canvas.width, lx + reach);
+            const maxY = Math.min(canvas.height, ly + reach);
+            if (maxX <= minX || maxY <= minY) continue;
+            rects.push({
+              c0: Math.max(0, Math.floor(minX / cell)),
+              r0: Math.max(0, Math.floor(minY / cell)),
+              c1: Math.min(sheet.cols - 1, Math.ceil(maxX / cell)),
+              r1: Math.min(sheet.rows - 1, Math.ceil(maxY / cell)),
+            });
+          }
+          let merged = true;
+          while (merged) {
+            merged = false;
+            for (let i = 0; i < rects.length; i++) {
+              for (let k = i + 1; k < rects.length; k++) {
+                const a = rects[i];
+                const b = rects[k];
+                if (a.c0 >= b.c1 || b.c0 >= a.c1 || a.r0 >= b.r1 || b.r0 >= a.r1) continue;
+                a.c0 = Math.min(a.c0, b.c0);
+                a.r0 = Math.min(a.r0, b.r0);
+                a.c1 = Math.max(a.c1, b.c1);
+                a.r1 = Math.max(a.r1, b.r1);
+                rects.splice(k, 1);
+                merged = true;
+                break;
+              }
+              if (merged) break;
+            }
+          }
+          return rects;
+        }
+
+        function paintClusters(clusters, rebuild) {
+          const canvas = document.querySelector('.contours');
+          if (!sheet || !(canvas instanceof HTMLCanvasElement) || !clusters.length) return;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          const cell = sheet.cell;
+          const cols = sheet.cols;
+          const marked = dents.length > 0 || !!finger;
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          for (let i = 0; i < clusters.length; i++) {
+            const box = clusters[i];
+            if (rebuild && sheet.waves) {
+              for (let row = box.r0; row <= box.r1; row++) {
+                for (let col = box.c0; col <= box.c1; col++) {
+                  const index = row * cols + col;
+                  sheet.base[index] = sheet.waves[index] + bumpHeight(col * cell, row * cell);
+                }
+              }
+            }
+            const x0 = box.c0 * cell;
+            const y0 = box.r0 * cell;
+            const x1 = Math.min(canvas.width, box.c1 * cell);
+            const y1 = Math.min(canvas.height, box.r1 * cell);
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(x0, y0, x1 - x0, y1 - y0);
+            ctx.clip();
+            ctx.clearRect(x0, y0, x1 - x0, y1 - y0);
+            trace(ctx, box.c0, box.r0, box.c1, box.r1, marked);
+            ctx.restore();
+          }
+        }
+
+        function patchMarks(allDents) {
+          const spots = retired;
+          retired = [];
+          if (allDents) {
+            for (let i = 0; i < dents.length; i++) spots.push(dents[i]);
+          } else if (paintedFinger) spots.push(paintedFinger);
+          if (finger) spots.push(finger);
+          paintedFinger = finger ? { x: finger.x, y: finger.y, r: finger.r } : null;
+          if (!spots.length) return;
+          paintClusters(clustersFor(spots, 2.7), false);
+        }
+
+        function bumpNearView(x, y, radius) {
+          const screenY = fieldOrigin.y - window.scrollY + y;
+          const limit = window.innerHeight * 0.55 + radius;
+          return screenY > -limit && screenY < window.innerHeight + limit;
+        }
+
+        function bumpInReach(x, y, radius) {
+          const screenY = fieldOrigin.y - window.scrollY + y;
+          const limit = window.innerHeight * 2.2 + radius;
+          return screenY > -limit && screenY < window.innerHeight + limit;
+        }
+
+        let hillTimer = 0;
+        let hillSweep = 0;
+        function stepHills(now) {
+          if (!motion || !sheet || !bumps.length || document.hidden) return;
+          const spots = [];
+          for (let i = 0; i < bumps.length; i++) {
+            const bump = bumps[i];
+            const next = poseBump(bump, now);
+            const near = bumpNearView(bump.x, bump.y, bump.r) || bumpNearView(next.x, next.y, bump.r);
+            const catchingUp = !near && i === hillSweep % bumps.length
+              && (bumpInReach(bump.paintedX, bump.paintedY, bump.r) || bumpInReach(next.x, next.y, bump.r));
+            if (!near && !catchingUp) continue;
+            const dx = next.x - bump.paintedX;
+            const dy = next.y - bump.paintedY;
+            if (dx * dx + dy * dy < 0.16) continue;
+            spots.push({ x: fieldOrigin.x + bump.paintedX, y: fieldOrigin.y + bump.paintedY, r: bump.r });
+            spots.push({ x: fieldOrigin.x + next.x, y: fieldOrigin.y + next.y, r: bump.r });
+            bump.x = next.x;
+            bump.y = next.y;
+            bump.paintedX = next.x;
+            bump.paintedY = next.y;
+          }
+          hillSweep++;
+          if (!spots.length) return;
+          paintClusters(clustersFor(spots, 2.05), true);
+          if (route && route.classList.contains('is-on')) bendRoute();
+        }
+
+        function queueHills() {
+          if (!motion || hillTimer) return;
+          hillTimer = window.setTimeout(() => {
+            hillTimer = 0;
+            if (document.hidden || !motion) return;
+            requestAnimationFrame((now) => {
+              stepHills(now);
+              queueHills();
+            });
+          }, 90);
+        }
+
+        function marksTouchCourse() {
+          if (!coursePoints.length) return false;
+          const courseX = coursePoints[0].x;
+          for (let i = 0; i < dents.length; i++) {
+            if (Math.abs(dents[i].x - courseX) < dents[i].r + 80) return true;
+          }
+          return !!finger && Math.abs(finger.x - courseX) < finger.r + 80;
+        }
+
+        function bendRoute() {
+          if (!motion || !route || coursePoints.length < 2) return;
+          const path = route.querySelector('.route-line');
+          if (path) path.setAttribute('d', coursePath(coursePoints, courseAmp));
+        }
+
+        let paintFrame = 0;
+        function requestPaint() {
+          if (paintFrame || document.hidden) return;
+          paintFrame = requestAnimationFrame(() => {
+            paintFrame = 0;
+            if (!sheet) paintContours();
+            else patchMarks(false);
+            if (marksTouchCourse()) bendRoute();
+          });
+        }
+
+        let frame = 0;
+        function draw() {
+          frame = 0;
+          if (!route || !route.classList.contains('is-on')) return;
+          const height = Number(route.getAttribute('height')) || 1;
+          const maxScroll = root.scrollHeight - window.innerHeight;
+          const atEnd = maxScroll <= 1 || window.scrollY >= maxScroll - 1;
+          const penStart = Number(route.dataset.penStart) || 0;
+          const penEnd = Number(route.dataset.penEnd) || height;
+          const span = Math.max(1, penEnd - penStart);
+          const scrollY = window.scrollY;
+          const lead = Math.max(penStart, window.innerHeight * 0.42);
+          const drop = lead - penStart;
+          const descend = drop > 0 ? Math.min(1, scrollY / drop) : 1;
+          const along = Math.min(span, scrollY);
+          const pen = atEnd ? penEnd : Math.min(penEnd, penStart + along + drop * descend);
+          route.style.clipPath = 'inset(0px 0px ' + Math.max(0, height - pen).toFixed(1) + 'px 0px)';
+        }
+
+        function requestDraw() {
+          if (!frame) frame = requestAnimationFrame(draw);
+        }
+
+        const reveal = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            reveal.unobserve(entry.target);
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+
+        document.querySelectorAll('.shots li').forEach((el) => {
+          const box = el.getBoundingClientRect();
+          if (box.top < window.innerHeight && box.bottom > 0) {
+            requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in')));
+          } else {
+            reveal.observe(el);
+          }
+        });
+
+        document.addEventListener('focusin', (event) => {
+          const el = event.target;
+          if (!(el instanceof Element)) return;
+          el.closest('.shots li')?.classList.add('is-in');
+        });
+
+        let layoutTick = 0;
+        let laidOut = '';
+        function relayout() {
+          if (layoutTick) return;
+          layoutTick = 1;
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              layoutTick = 0;
+              const main = document.querySelector('main');
+              const key = window.innerWidth + 'x' + window.innerHeight + ':'
+                + (main ? main.offsetWidth + 'x' + main.offsetHeight : '');
+              if (key === laidOut) return;
+              laidOut = key;
+              if (motion) place();
+              paintContours();
+              if (motion) bendRoute();
+            });
+          });
+        }
+
+        function inMain(event) {
+          const main = document.querySelector('main');
+          if (!main) return false;
+          const box = main.getBoundingClientRect();
+          return event.clientX >= box.left && event.clientX <= box.right
+            && event.clientY >= box.top && event.clientY <= box.bottom;
+        }
+
+        function markAt(event, power) {
+          return {
+            x: event.clientX + window.scrollX,
+            y: event.clientY + window.scrollY,
+            power,
+            r: 120,
+          };
+        }
+
+        let drawing = false;
+        let lastMark = null;
+        if (motion) {
+          window.addEventListener('pointermove', (event) => {
+            if (!inMain(event)) {
+              if (!finger) return;
+              finger = null;
+              requestPaint();
+              return;
+            }
+            finger = markAt(event, 1.45);
+            let stamped = false;
+            if (drawing && lastMark) {
+              const dx = finger.x - lastMark.x;
+              const dy = finger.y - lastMark.y;
+              if (dx * dx + dy * dy > 42 * 42) {
+                dents.push({ x: finger.x, y: finger.y, power: 1.65, r: 110 });
+                if (dents.length > 12) retired.push(dents.shift());
+                lastMark = finger;
+                stamped = true;
+              }
+            }
+            if (!stamped && paintedFinger) {
+              const dx = finger.x - paintedFinger.x;
+              const dy = finger.y - paintedFinger.y;
+              if (dx * dx + dy * dy < 12 * 12) return;
+            }
+            requestPaint();
+          }, { passive: true });
+          window.addEventListener('pointerdown', (event) => {
+            if (event.button !== 0 || !inMain(event)) return;
+            const target = event.target;
+            if (target instanceof Element && target.closest('a, button, input, textarea, select, label, summary')) return;
+            drawing = true;
+            finger = markAt(event, 1.45);
+            const mark = { x: finger.x, y: finger.y, power: 1.65, r: 110 };
+            dents.push(mark);
+            if (dents.length > 12) retired.push(dents.shift());
+            lastMark = mark;
+            requestPaint();
+          });
+          window.addEventListener('pointerup', () => { drawing = false; });
+          window.addEventListener('pointercancel', () => {
+            drawing = false;
+            finger = null;
+            requestPaint();
+          });
+          window.addEventListener('scroll', requestDraw, { passive: true });
+        }
+
+        const contourHost = document.querySelector('main');
+        if (contourHost && 'ResizeObserver' in window) {
+          new ResizeObserver(() => relayout()).observe(contourHost);
+        }
+
+        relayout();
+        window.addEventListener('resize', relayout);
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) queueHills();
+        });
+        window.addEventListener('load', relayout);
+        if (document.fonts) document.fonts.ready.then(relayout);
+        document.querySelectorAll('img').forEach((img) => {
+          if (!img.complete) img.addEventListener('load', relayout, { once: true });
+        });
+      })();
+    </script>
   </body>
 </html>
