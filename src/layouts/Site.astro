@@ -132,7 +132,7 @@ const pageTitle = title === 'Suuret Seikkailijat' ? title : `${title} · Suuret 
           bumps = next;
         }
         let coursePoints = [];
-        let courseAmp = 24;
+        let courseAmp = 34;
 
         function syncOrigin() {
           const main = document.querySelector('main');
@@ -207,14 +207,15 @@ const pageTitle = title === 'Suuret Seikkailijat' ? title : `${title} · Suuret 
             const sampleX = (a.x + b.x) / 2;
             const step = Math.max(12, waveX * 0.07);
             const cross = terrain(sampleX + step, midY) - terrain(sampleX - step, midY);
-            const cap = Math.min(amp * 1.6, Math.abs(b.y - a.y) * 0.55);
-            const pull = Math.max(-cap, Math.min(cap, -cross * 28));
+            const cap = Math.min(amp, Math.abs(b.y - a.y) * 0.48);
+            const weave = Math.sin(i * 2.05 + a.y * 0.006) * amp * 0.9;
+            const pull = Math.max(-cap, Math.min(cap, weave - cross * 24));
             const midX = sampleX + pull;
-            d += ' C ' + n(a.x + pull * 0.2) + ' ' + n(a.y + (midY - a.y) * 0.55)
+            d += ' C ' + n(a.x + pull * 0.42) + ' ' + n(a.y + (midY - a.y) * 0.55)
               + ', ' + n(midX) + ' ' + n(a.y + (midY - a.y) * 0.82)
               + ', ' + n(midX) + ' ' + n(midY);
             d += ' C ' + n(midX) + ' ' + n(midY + (b.y - midY) * 0.18)
-              + ', ' + n(b.x + pull * 0.2) + ' ' + n(midY + (b.y - midY) * 0.45)
+              + ', ' + n(b.x + pull * 0.42) + ' ' + n(midY + (b.y - midY) * 0.45)
               + ', ' + n(b.x) + ' ' + n(b.y);
           }
           return d;
@@ -231,7 +232,7 @@ const pageTitle = title === 'Suuret Seikkailijat' ? title : `${title} · Suuret 
           for (let i = 0; i < points.length - 1; i++) {
             const a = points[i];
             const b = points[i + 1];
-            const steps = Math.max(1, Math.ceil(Math.abs(b.y - a.y) / 220));
+            const steps = Math.max(1, Math.ceil(Math.abs(b.y - a.y) / 150));
             for (let step = 1; step < steps; step++) {
               const t = step / steps;
               out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
@@ -261,11 +262,14 @@ const pageTitle = title === 'Suuret Seikkailijat' ? title : `${title} · Suuret 
           const edge = mainBox.left + pad;
           const x = mainBox.left + window.scrollX + pad * 0.46;
           const radius = Math.min(11, pad * 0.16);
-          const amp = Math.min(24, pad * 0.32);
+          const amp = Math.min(34, pad * 0.48);
+          const used = {};
           const controls = [...main.querySelectorAll('h2')].flatMap((heading) => {
             const box = heading.getBoundingClientRect();
             if (box.left > edge + 36) return [];
-            return [{ x, y: lineOf(heading) }];
+            const letter = ((heading.textContent || 'A').trim().match(/[A-Za-zÅÄÖåäö]/) || ['A'])[0].toLocaleUpperCase('fi');
+            used[letter] = (used[letter] || 0) + 1;
+            return [{ x, y: lineOf(heading), code: used[letter] + letter }];
           });
 
           const side = radius * 2.15;
@@ -284,13 +288,47 @@ const pageTitle = title === 'Suuret Seikkailijat' ? title : `${title} · Suuret 
           path.setAttribute('class', 'route-line');
           path.setAttribute('d', coursePath(points, amp));
           route.append(path);
-          controls.forEach((point) => {
+          const angles = [-0.5, 0.45, -0.95, -1.2, 0.95, 1.2];
+          function placeBeside(node, cx, cy, clearance, angle) {
+            const box = node.getBBox();
+            const halfW = box.width > 1 ? box.width / 2 : (node.textContent || '').length * 4.5;
+            const halfH = box.height > 1 ? box.height / 2 : 7;
+            const cos = Math.cos(angle);
+            const sin = Math.sin(angle);
+            let labelX = cx + cos * (clearance + Math.abs(cos) * halfW + Math.abs(sin) * halfH);
+            let labelY = cy + sin * (clearance + Math.abs(cos) * halfW + Math.abs(sin) * halfH);
+            node.setAttribute('x', labelX.toFixed(1));
+            node.setAttribute('y', labelY.toFixed(1));
+            const placed = node.getBBox();
+            const dx = placed.x + placed.width / 2 - cx;
+            const dy = placed.y + placed.height / 2 - cy;
+            const len = Math.hypot(dx, dy) || 1;
+            const half = Math.abs(dx / len) * placed.width / 2 + Math.abs(dy / len) * placed.height / 2;
+            const shift = clearance + half - len;
+            labelX += (dx / len) * shift;
+            labelY += (dy / len) * shift;
+            node.setAttribute('x', labelX.toFixed(1));
+            node.setAttribute('y', labelY.toFixed(1));
+          }
+          function markLabel(text, cx, cy) {
+            const label = svgEl('text');
+            label.setAttribute('class', 'route-code');
+            label.setAttribute('text-anchor', 'middle');
+            label.setAttribute('dominant-baseline', 'middle');
+            label.setAttribute('x', cx.toFixed(1));
+            label.setAttribute('y', cy.toFixed(1));
+            label.textContent = text;
+            route.append(label);
+            return label;
+          }
+          controls.forEach((point, index) => {
             const circle = svgEl('circle');
             circle.setAttribute('class', 'route-control');
             circle.setAttribute('cx', point.x.toFixed(1));
             circle.setAttribute('cy', point.y.toFixed(1));
             circle.setAttribute('r', radius.toFixed(1));
             route.append(circle);
+            placeBeside(markLabel(point.code, point.x, point.y), point.x, point.y, radius + 8, angles[index % angles.length]);
           });
 
           const top = startY - triH / 3;
@@ -302,6 +340,7 @@ const pageTitle = title === 'Suuret Seikkailijat' ? title : `${title} · Suuret 
             [x + side / 2, top],
           ].map((pair) => pair[0].toFixed(1) + ',' + pair[1].toFixed(1)).join(' '));
           route.append(start);
+          placeBeside(markLabel('LÄHTÖ', x, startY), x, startY, triH / 3 + 8, -Math.PI / 2);
 
           [radius, radius * 0.55].forEach((ring) => {
             const circle = svgEl('circle');
@@ -311,6 +350,7 @@ const pageTitle = title === 'Suuret Seikkailijat' ? title : `${title} · Suuret 
             circle.setAttribute('r', ring.toFixed(1));
             route.append(circle);
           });
+          placeBeside(markLabel('MAALI', finish.x, finish.y), finish.x, finish.y, radius + 8, -0.55);
 
           const width = root.clientWidth;
           const boxHeight = Math.max(height, finish.y + radius + 36);

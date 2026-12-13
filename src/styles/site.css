@@ -11,6 +11,8 @@
   --mark: #8ba7b8;
   --mark-2: #c8dfed;
   --contour: #c9a070;
+  --overprint: #c218c9;
+  --course: #f2742a;
   --max: 76rem;
   color-scheme: dark;
 }
@@ -224,19 +226,27 @@ a:hover .icon { color: var(--mark-2); }
     pointer-events: none;
     color: var(--lamp);
   }
-  html.motion .route-line,
+  html.motion .route-line {
+    fill: none;
+    stroke: var(--course);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.8;
+  }
   html.motion .route-control,
   html.motion .route-start,
   html.motion .route-finish {
     fill: none;
-    stroke: currentColor;
+    stroke: var(--overprint);
     stroke-linecap: round;
     stroke-linejoin: round;
+    stroke-width: 2.7;
   }
-  html.motion .route-line { stroke-width: 1.75; }
-  html.motion .route-control,
-  html.motion .route-start,
-  html.motion .route-finish { stroke-width: 1.6; }
+  html.motion .route-code {
+    fill: var(--overprint);
+    font: 700 13px "Segoe UI", "Helvetica Neue", sans-serif;
+    dominant-baseline: middle;
+  }
 
   html.motion .shots img {
     filter: brightness(0.8);
