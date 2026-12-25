@@ -17,7 +17,7 @@ redirects['/tapahtumat'] = { status: 301, destination: '/arkisto/' };
 redirects['/yhteys'] = { status: 301, destination: '/yhdistys/' };
 
 export default defineConfig({
-  site: 'https://suuretseikkailijat.github.io',
+  site: 'https://suuretseikkailijat.com',
   trailingSlash: 'always',
   redirects,
   integrations: [
